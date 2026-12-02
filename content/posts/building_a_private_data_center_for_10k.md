@@ -12,7 +12,7 @@ I needed a playground. A place to experiment with automation, host my own tools,
 
 Here is the story of how I built my homelab, the architectural decisions behind the hardware, and the exact terminal commands I used to build the platform.
 
-![The Lenovo M700 Tiny sitting in its actual spot in your home, with cables plugged in. Caption: The Digital HQ, running silently in the corner](/images/HeroShot.jpg)
+![The Lenovo M700 Tiny, the Digital HQ, running silently in the corner of the flat](/images/HeroShot.jpg)
 
 ## The Architecture Decision: Why x86 Beats ARM for Data Engineering
 
@@ -64,7 +64,7 @@ sudo tailscale up
 I configured `ufw` to drop all traffic by default, only allowing the encrypted Tailscale interface.
 
  ``` bash
-# Deny everything incoming, allow only SSH and Tailscale interface
+# Deny everything incoming, allow only the Tailscale interface
 sudo ufw default deny incoming
 sudo ufw allow in on tailscale0
 sudo ufw enable
@@ -95,11 +95,11 @@ docker run -d -p 9000:9000 --name portainer \
     portainer/portainer-ce:latest
  ```
 
-![Portainer Dashboard - Screenshot showing active containers (n8n, nginx, memos) with green "Healthy" status.](/images/PortainerStacks.png)
+![Portainer's stacks list, with each part of the platform running as its own Docker Compose stack](/images/PortainerStacks.png)
 
 ### Core Workloads
 
-Currently, the Digital HQ runs three mission-critical apps:
+Currently, the Digital HQ runs two mission-critical apps:
 
 **1. Nginx Proxy Manager (The Ingress Controller)**
 To handle SSL termination without a static IP, I used a **DNS Challenge** via Cloudflare. By generating API tokens and feeding them into Nginx, I can auto-renew SSL certificates even behind the CGNAT.
@@ -127,7 +127,7 @@ To handle SSL termination without a static IP, I used a **DNS Challenge** via Cl
 
  ```
 
-![The Victory - Screenshot of browser address bar showing the green SSL Padlock next to your domain.](/images/SecureConnection.png)
+![The Victory: the browser address bar showing the green SSL padlock next to my domain](/images/SecureConnection.png)
 
 **2. n8n (The Orchestrator)**
 This is my self-hosted automation bus, connecting APIs and routing alerts.
@@ -140,10 +140,10 @@ This is my self-hosted automation bus, connecting APIs and routing alerts.
         container_name: n8n
         restart: always
         environment:
-        - N8N_HOST=n8n.dhirajbalakrishnan.dev
+        - N8N_HOST=n8n.example.com
         - N8N_PORT=5678
         - N8N_PROTOCOL=https
-        - WEBHOOK_URL=https://n8n.dhirajbalakrishnan.dev/
+        - WEBHOOK_URL=https://n8n.example.com/
         - GENERIC_TIMEZONE=Asia/Kolkata
         - N8N_SECURE_COOKIE=true
         ports:
@@ -155,31 +155,6 @@ This is my self-hosted automation bus, connecting APIs and routing alerts.
 
     volumes:
     n8n_data:
-
-    networks:
-    proxy_net:
-        external: true
- ```
-
-**3. Memos (The Knowledge Graph)**
-A lightweight, privacy-focused tool for capturing code snippets and engineering notes.
-
- ``` bash
-    version: "3"
-    services:
-    memos:
-        image: neosmemo/memos:latest
-        container_name: memos
-        restart: unless-stopped
-        ports:
-        - "5230:5230"
-        volumes:
-        - memos_data:/var/opt/memos
-        networks:
-        - proxy_net
-
-    volumes:
-    memos_data:
 
     networks:
     proxy_net:
