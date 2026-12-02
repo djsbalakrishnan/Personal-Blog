@@ -1,7 +1,7 @@
 ---
 title: "Courses"
 date: 2026-05-11T00:00:00+05:30
-draft: false
+draft: true
 type: "page"
 disqus: false
 ---

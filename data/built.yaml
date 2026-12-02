@@ -1,0 +1,55 @@
+# Things I've built. Status is honest: live / building / paused / archived.
+- name: Codeshare
+  status: live
+  statusLabel: live
+  blurb: >-
+    Paste and share code while teaching, so it survives the trip instead of
+    arriving with the indentation stripped out.
+  stack: Django · Postgres
+  url: https://code.dhirajbalakrishnan.dev
+  repo: https://github.com/djsbalakrishnan/codeshare
+
+- name: Pomodoro
+  status: live
+  statusLabel: live
+  blurb: >-
+    A timer that does one thing. Most Pomodoro apps grow features until the app
+    becomes the distraction. This one has a countdown and a hard stop.
+  stack: Vanilla JS
+  url: https://pomodoro.dhirajbalakrishnan.dev
+  repo: https://github.com/djsbalakrishnan/pomodoro
+
+- name: Memento Mori
+  status: live
+  statusLabel: live
+  blurb: >-
+    Your life drawn as 4,160 weeks. I built it after reading Marcus Aurelius,
+    and it is the reason the top of this page looks the way it does.
+  stack: Vanilla JS
+  url: /memento-mori/
+
+- name: Second Brain Agent
+  status: building
+  statusLabel: building
+  blurb: >-
+    A self hosted agent reading my own notes on my own hardware, with its own
+    keys. Write access is gated behind version control.
+  stack: Docker · OpenRouter
+
+- name: Ninaivu
+  status: paused
+  statusLabel: paused
+  blurb: >-
+    Spaced repetition for interview prep. The schedule is the commodity, so the
+    curated sequence is the actual product. Design done, build parked.
+  stack: Concept
+  url: https://ninaivu.in
+
+- name: IPL Analytics
+  status: archived
+  statusLabel: archived
+  blurb: >-
+    Ball by ball IPL data pushed through a Spark pipeline, mostly to find out
+    where the pipeline breaks. It broke in several places.
+  stack: PySpark · Hadoop
+  url: /projects/ipl-analytics/

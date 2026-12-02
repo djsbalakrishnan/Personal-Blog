@@ -1,5 +1,6 @@
 ---
 title: "Organizing a Hackathon During Covid Pandemic"
+track: "essay"
 date: 2020-08-29T22:22:10+05:30
 draft: false
 description: "Just after completing my term as an Innovation Committee Lead for ITDP Hyderabad, I got an opportunity to work with the DELL TIDE Hackathon team. It was sheer coincidence that I met the right person at the right place, at the right time, with the right response. Little did I know back then that it would have such a profound impact on my work life. In this blog post, I will be journaling about my experience conducting my first Hackathon for Dell India and Malaysia in association with Dell TIDE Team. Let’s get started."

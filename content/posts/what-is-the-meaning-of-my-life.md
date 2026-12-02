@@ -1,5 +1,7 @@
 ---
 title: "What Is the Meaning of My Life?"
+track: "essay"
+description: "Begin with the end in mind. A draft I keep returning to."
 date: 2025-06-08T20:03:33+05:30
 draft: true
 ---

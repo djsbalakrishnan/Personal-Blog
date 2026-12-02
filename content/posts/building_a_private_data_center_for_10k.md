@@ -1,5 +1,7 @@
 ---
 title: "Building a private data center for 10k: Why I Ditched the Raspberry Pi"
+track: "deep-dive"
+description: "Why I chose a refurbished ThinkCentre over a Raspberry Pi, and the architecture behind a homelab that runs quietly in a corner of the flat."
 date: 2025-12-21T18:39:10+05:30
 draft: false
 ---

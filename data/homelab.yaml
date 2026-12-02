@@ -1,0 +1,41 @@
+# Service names only. No addresses, no ports, no hostnames.
+name: The rack
+box: Lenovo ThinkCentre M700 Tiny
+blurb: >-
+  A refurbished office desktop that sits quietly in a corner of the flat. I
+  wanted a playground for automation and data engineering without the meter
+  running on a cloud bill, and I wanted to learn the parts of infrastructure
+  you only meet when you own the machine. Everything below was measured on the
+  box, not estimated.
+
+services:
+  - name: Nginx Proxy Manager
+    role: Routes everything and handles the certificates
+  - name: n8n
+    role: Automation workflows and anything on a schedule
+  - name: Postgres
+    role: The database sitting under most of it
+  - name: Jupyter
+    role: Where the actual data work happens
+  - name: AdGuard
+    role: DNS for the whole flat
+  - name: Portainer
+    role: Container management
+
+specs:
+  - k: CPU
+    v: Intel i5-6500T · 4C/4T
+  - k: Memory
+    v: 7.6 GiB
+  - k: Disk free
+    v: 80 GB of 114 GB
+  - k: OS
+    v: Ubuntu 24.04.3 LTS
+  - k: Stacks
+    v: 4 Docker stacks
+  - k: Access
+    v: Private mesh only
+
+note: >-
+  Nothing here is published to the open internet. Incoming traffic is denied by
+  default, and the box is only reachable across a private mesh network.

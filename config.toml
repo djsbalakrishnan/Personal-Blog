@@ -1,115 +1,96 @@
 baseURL = "https://dhirajbalakrishnan.dev/"
 languageCode = "en-us"
 title = "Dhiraj Balakrishnan"
-theme = "ezhil"
 
-# URL configuration - ensures absolute URLs are generated
-canonifyURLs = true
+# No vendored theme. layouts/ and assets/ in this repo are the theme.
+
+canonifyURLs = false
 relativeURLs = false
 
-copyright = "© 2026 - Dhiraj "
+copyright = "© 2026 Dhiraj Balakrishnan"
 
-# Enable syntax highlighting.
+enableRobotsTXT = true
+enableEmoji = true
+
 pygmentsstyle = "solarized-dark"
 pygmentscodefences = true
 pygmentscodefencesguesssyntax = true
 
-
-# Number of posts to show in recent posts list (Optional). Defaults to 10.
-pagination.pagerSize = 10
-
-# Number of characters to show in summary.
-summaryLength = 20
+pagination.pagerSize = 20
+summaryLength = 30
 
 [params]
-    # Blog subtitle which appears below blog title. Supports markdown.
-    subtitle = "Software Engineer"
+    subtitle = "Data engineer, and a compulsive measurer of most other things"
+    role = "Software Engineer IV · Delhi"
+    description = "I am a data engineer who writes about distributed systems and data engineering, runs a small homelab, and keeps an uncomfortably detailed record of where the time actually goes."
+    standfirst = "I am a data engineer who writes about distributed systems, runs a small homelab in the corner of the flat, and keeps an uncomfortably detailed record of where the time actually goes."
 
-    # Content types which are included in home page recent posts list.
-    mainSections = ["Home"]
+    # Memento mori. The grid on the home page is computed from these.
+    birthdate = "1996-01-03"
+    lifespanYears = 80
 
-    # Content types which are excludes Disqus comments.
+    mainSections = ["posts"]
     disableDisqusTypes = ["page"]
+    featherIconsCDN = false
+    mode = "auto"
 
-    # If social media links are enabled then enable this to fetch icons from CDN instead of hosted on your site.
-    featherIconsCDN = true
-
-    # Specify favicon (icons/i.png maps to static/icons/i.png). No favicon if not defined.
-    # favicon = "icons/myicon.png"
-
-    # Switch to dark mode or auto detect mode from OS (Optional).
-    # "dark" will set mode to dark and "auto" will switch to dark mode if OS is in dark mode.
-    mode = "light" # "dark" or "auto"
-
-    # Custom CSS added to default styles. Files added to `static` folder is copied as it is to
-    # root by Hugo. For example if you have custom CSS file under `static/css/custom.css` then
-    # you can specify custom css path as `css/custom.css`.
-    customCSS = "css/custom.css"
-
-    # Custom CSS added to dark mode style.
-    # customDarkCSS = "css/custom-dark.css"
-
-    # Custom list of Javascript files to load. Just like custom CSS you can place js files under
-    # `static/js` folder and specify path here as `js/script-name.js`. You can also specify full url,
-    # for example you may want to include external JS library.
-    customJS = ["https://code.jquery.com/jquery-3.4.1.js"]
-
-# Main menu which appears below site header.
 [[menu.main]]
-name = "Posts"
-url = "/posts"
+name = "Writing"
+url = "/posts/"
 weight = 1
 
 [[menu.main]]
-name = "Impossible-List"
-url = "/impossible-list"
+name = "Built"
+url = "/built/"
 weight = 2
 
-# [[menu.main]]
-# name = "Newsletter"
-# url = "/newsletter"
-# weight = 3
+[[menu.main]]
+name = "Now"
+url = "/now/"
+weight = 3
 
 [[menu.main]]
-name = "Tools"
-url = "/tools"
+name = "Impossible List"
+url = "/impossible-list/"
 weight = 4
 
 [[menu.main]]
-name = "Setup"
-url = "/setup"
+name = "Mudivurai"
+url = "/mudivurai/"
 weight = 5
 
-[[menu.main]]
-name = "Tags"
-url = "/tags"
-weight = 6
+[[params.social]]
+name = "GitHub"
+icon = "github"
+url = "https://github.com/djsbalakrishnan"
 
-# Social media links which shows up on site header.
-# Uses feather icons for icons. You can [search icon names from here](https://feathericons.com/).
 [[params.social]]
 name = "LinkedIn"
 icon = "linkedin"
 url = "https://www.linkedin.com/in/djsbalakrishnan/"
 
 [[params.social]]
-name = "Github"
-icon = "github"
-url = "https://github.com/djsbalakrishnan"
-
-[[params.social]]
-name = "Twitter"
-icon = "twitter"
-url = "https://twitter.com/djsbalakrishnan"
-
-[[params.social]]
-name = "Youtube"
+name = "YouTube"
 icon = "youtube"
 url = "https://www.youtube.com/@djsbala"
 
-# Enable tags.
+[[params.social]]
+name = "X"
+icon = "twitter"
+url = "https://twitter.com/djsbalakrishnan"
+
 [taxonomies]
    tag = "tags"
 
 [markup.goldmark.renderer]
-unsafe= true
+unsafe = true
+
+[markup.highlight]
+style = "bw"
+noClasses = false
+lineNos = false
+tabWidth = 2
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 3

@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{- $trackNames := dict "deep-dive" "Deep dive" "journal" "Journal" "essay" "Essay" -}}
+<section class="band">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="legend">Tagged</span>
+      <h1>{{ .Title }}</h1>
+      <div class="page-meta">
+        <span>{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</span>
+        <a class="tag" href="{{ "/tags/" | relURL }}">All tags</a>
+      </div>
+    </header>
+
+    <div class="archive">
+      {{- range .Pages.ByDate.Reverse }}
+      <a class="arch-row" href="{{ .RelPermalink }}">
+        <span class="d">{{ .Date.Format "2 Jan 2006" }}</span>
+        <span>
+          <span class="ti">{{ .Title }}</span>
+          {{- with .Description }}<span class="ex">{{ . | plainify | truncate 150 }}</span>{{ end }}
+        </span>
+        <span class="tr">{{ index $trackNames (.Params.track | default "essay") }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

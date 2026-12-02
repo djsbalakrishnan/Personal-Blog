@@ -1,5 +1,7 @@
 ---
 title: "Journal #05"
+track: "journal"
+description: "Counting set bits from 0 to n, and where bit manipulation quietly turns into dynamic programming."
 date: 2026-05-09T22:00:59+05:30
 draft: false
 tags: [Journal, NewsLetter]
@@ -39,16 +41,6 @@ atmosphere. The soaring vocals and intricate instrumentation build a world of th
 
 Cheers!
 
+---
 
-<div style="padding: 20px; display: flex; justify-content: center;">
-    <iframe 
-        src="https://djsbalakrishnan.substack.com/embed" 
-        width="480" 
-        height="150" 
-        frameborder="0" 
-        scrolling="no"
-        style="display: block; margin: 0 auto;"
-    >
-    </iframe>
-</div>
-
+*Journal goes out every few weeks. [Subscribe on Substack](https://djsbalakrishnan.substack.com) if you want it in your inbox.*

@@ -1,0 +1,44 @@
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+
+      <div class="foot-col">
+        <span class="legend">Mudivurai</span>
+        <p>Built with Hugo and a theme I wrote by hand. No framework, no tracker and no cookie banner.
+        Type is Archivo, Source Sans and JetBrains Mono, hosted on GitHub Pages.
+        <a class="link" href="https://github.com/djsbalakrishnan/djsbalakrishnan.github.io">Source is public.</a></p>
+      </div>
+
+      <div class="foot-col">
+        <span class="legend">The Tamil names</span>
+        <div class="glossary">
+          <div><b>Ninaivu</b> means memory.</div>
+          <div><b>Arivagam</b> is a place of knowledge.</div>
+          <div><b>Yaman</b> is the deity of death.</div>
+          <div><b>Mudivurai</b> is a closing note.</div>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <span class="legend">Elsewhere</span>
+        <ul>
+          {{- range .Site.Params.social }}
+          <li><a href="{{ .url }}" rel="me noopener">{{ .name }} ↗</a></li>
+          {{- end }}
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="foot-rule">
+      <span>{{ .Site.Copyright | default (printf "© %d Dhiraj" now.Year) }}</span>
+      <span class="foot-links">
+        <a href="{{ "/setup/" | relURL }}">Setup</a> ·
+        <a href="{{ "/newsletter/" | relURL }}">Newsletter</a> ·
+        <a href="{{ "/tags/" | relURL }}">Tags</a> ·
+        <a href="{{ "/index.xml" | relURL }}">RSS</a>
+      </span>
+      <span>Memento mori · {{ now.Format "2 Jan 2006" }}</span>
+    </div>
+  </div>
+</footer>

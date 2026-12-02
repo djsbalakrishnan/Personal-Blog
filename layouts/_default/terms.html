@@ -1,0 +1,21 @@
+{{ define "main" }}
+<section class="band">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="legend">{{ .Site.Title }}</span>
+      <h1>Tags</h1>
+      <div class="page-meta"><span>{{ len .Data.Terms }} tags</span></div>
+    </header>
+
+    <div class="archive">
+      {{- range .Data.Terms.Alphabetical }}
+      <a class="arch-row" href="{{ .Page.RelPermalink }}">
+        <span class="d">{{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}</span>
+        <span><span class="ti">{{ .Page.Title }}</span></span>
+        <span class="tr">Tag</span>
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,36 +1,72 @@
 ---
-title: "My Desk Setup"
+title: "Setup"
 date: 2022-08-14T10:42:16+05:30
+lastmod: 2026-12-02T00:00:00+05:30
 draft: false
+type: "page"
+disqus: false
+description: "The desk I work at, and the machine in the corner that does the work when I am not at it."
 ---
 
-![Desk Setup](images/DeskSetup.jpg)
+Two halves to this page. There is the desk I actually sit at, and then there is the box that keeps
+working when I am not sitting at it.
 
-### What is on my Desk?
-I have always been a sucker for good desk setups, and I have wanted one ever since I saw [MKBHD\'s youtube video](https://www.youtube.com/watch?v=Ij9njxJUyUQ). While my desk setup is not glamourous, it is functional, and I am happy with its current state. So, here we go!
+## The rack
 
-- **Laptop**: I use an [Apple MacBook M1 Pro](apple.com/in/shop/buy-mac/macbook-pro/14-inch-macbook-pro) running macOS Sequoia as my personal driver. I bought this recently for my side gig.
+![The ThinkCentre, running silently in the corner](/images/HeroShot.jpg)
 
-- **Monitor**: I use a [BenQ 27 Inch FHD](https://www.benq.com/en-in/monitor/stylish/gw2780.html) display. I bought this during an Amazon sale.  
+This is a **Lenovo ThinkCentre M700 Tiny**, bought refurbished. It is an ex office desktop that costs
+less than a decent mechanical keyboard, draws almost no power and makes no noise at all. I wanted a
+playground for automation and data engineering without the meter running on a cloud bill, and I
+wanted to learn the parts of infrastructure that you only ever meet when you own the machine
+yourself.
 
-- **Keyboard**: I use the [Logitech K380](https://www.logitech.com/en-in/products/keyboards/k380-multi-device.920-007596.html) keyboard. I love this keyboard for its multi-device support. It supports a seamless switch between my personal laptop, work laptop, and tablet. Super functional. 
+Everything below was measured on the box, not estimated.
 
-- **Mouse**: I use a basic [Logitech M33](https://www.logitech.com/en-in/products/mice/m337-bluetooth-mouse.910-004521.html) mouse. It gets the job done.  
+| | |
+|---|---|
+| **CPU** | Intel Core i5-6500T, 4 cores and 4 threads |
+| **Memory** | 7.6 GiB |
+| **Disk** | 80 GB free out of 114 GB |
+| **OS** | Ubuntu 24.04.3 LTS |
+| **Runtime** | Docker, four stacks, managed through Portainer |
 
-- **Speakers**: I got an [Amazon Echo Plus](https://www.amazon.in/All-new-Echo-Plus-2nd-built/dp/B0794JD9JS) for winning a hackathon at Dell. I have been using it for over a year, and honestly, I use it for setting reminders and listening to music. 
+### What runs on it
 
-- **Earphones**: I switch between [Airpods Pro 2](https://www.apple.com/in/shop/buy-airpods/airpods-pro-2) (wireless) and [KZ ZSN Pro](https://www.headphonezone.in/products/kz-zsn-pro-x) (wired). 
+- **Nginx Proxy Manager** routes everything and handles the certificates.
+- **n8n** takes care of automation workflows and anything that needs to happen on a schedule.
+- **Postgres** is the database sitting under most of it.
+- **Jupyter** is where the actual data work happens.
+- **AdGuard** is DNS for the whole flat, which is a useful daily reminder that if I break this box,
+  nobody in the house can load a web page.
+- **Portainer** handles container management, because reading `docker ps` on a phone is miserable.
 
-- **Table**: I have always wanted a wide table and found this from the Facebook marketplace for a reasonable price. 
+### How it is reached
 
-- **Chair**: One of the best purchases ever. I spend over 10 hours sitting in front of my computer every day, and a plastic chair was not sustainable. I shifted to a [Featherlite Astro Ergonomic](https://www.amazon.in/gp/product/B09DNZPTJ8/ref=ppx_yo_dt_b_asin_title_o06_s00?ie=UTF8&th=1) chair; honestly, it is the best purchase ever.
+Nothing here is published to the open internet. Incoming traffic is denied by default, and the
+machine is only reachable across a private mesh network, which conveniently also solves the problem
+of a home connection sitting behind carrier grade NAT. If you want the full build story, including
+the commands, it is all in
+[Building a private data centre for ₹10k](/posts/building_a_private_data_center_for_10k/).
 
-- **Tablet**: I use a [iPad Pro 11-inch](https://www.apple.com/in/ipad-pro/) for taking handwritten notes. 
+## The desk
 
-- **Mobile**: I use a [iPhone 13](https://www.apple.com/by/iphone-13/specs/) as my daily driver. 
+![Desk Setup](/images/DeskSetup.jpg)
 
+It is not glamorous, but it is functional, and honestly that is the only test it has to pass.
 
-### What's next? 
-While I am satisfied with my hardware, I am still working on my software. I am currently self-hosting applications for my daily use, and I will update this page shortly with more details regarding the same. 
-
-Cheers!
+- **Laptop**: a 14 inch MacBook Pro (M1 Pro). This is the personal machine, and work lives on a
+  separate one.
+- **Monitor**: a BenQ GW2780, 27 inch, picked up in a sale.
+- **Keyboard**: a Logitech K380. Three device switching is the entire reason I bought it. Personal
+  laptop, work laptop, tablet, one key each.
+- **Mouse**: a Logitech M337, which gets the job done.
+- **Chair**: a Featherlite Astro ergonomic, and easily the best purchase on this list. I sit in front
+  of a computer for ten hours a day, and a plastic chair was simply not survivable.
+- **Desk**: a wide second hand table off Facebook Marketplace.
+- **Tablet**: an 11 inch iPad Pro, used almost entirely for handwritten notes.
+- **Audio**: AirPods Pro 2 for calls, and KZ ZSN Pro wired when I actually want to hear something.
+- **Speaker**: an Echo Plus I won at a hackathon, now serving faithfully as a kitchen timer.
+- **Notebook**: paper. My daily to dos and hourly tracking live on paper, and only the weekly roll up
+  makes it into anything digital. I have tried all the alternatives, and this is the one that
+  survives.

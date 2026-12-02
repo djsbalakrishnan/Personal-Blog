@@ -1,5 +1,6 @@
 ---
 title: "Journal #03"
+track: "journal"
 date: 2026-01-24T13:30:00+05:30
 draft: false
 description: ""
@@ -47,16 +48,6 @@ I have been listening to [The One](https://music.youtube.com/watch?v=9TvBBYmhd14
 
 Cheers!
 
+---
 
-<div style="padding: 20px; display: flex; justify-content: center;">
-    <iframe 
-        src="https://djsbalakrishnan.substack.com/embed" 
-        width="480" 
-        height="150" 
-        frameborder="0" 
-        scrolling="no"
-        style="display: block; margin: 0 auto;"
-    >
-    </iframe>
-</div>
-
+*Journal goes out every few weeks. [Subscribe on Substack](https://djsbalakrishnan.substack.com) if you want it in your inbox.*

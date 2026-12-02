@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{- $groups := .Site.Data.impossible.groups -}}
+{{- $all := 0 -}}{{- $done := 0 -}}
+{{- range $groups }}{{ range .items }}{{ $all = add $all 1 }}{{ if .done }}{{ $done = add $done 1 }}{{ end }}{{ end }}{{ end -}}
+{{- $pct := div (mul (float $done) 100.0) (float $all) -}}
+
+<section class="band">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="legend">{{ .Params.kicker | default .Site.Title }}</span>
+      <h1>{{ .Title }}</h1>
+      <p class="dek">An ever-evolving list of experiences that build on each other, help others as well as
+      myself, and make me take action. Borrowed from Thomas Frank, kept since 2020. Every struck-through line
+      unlocks a harder version of itself.</p>
+    </header>
+
+    <div style="padding-block:34px 10px">
+      <div class="meter-row">
+        <div class="meter"><i style="width:{{ printf "%.0f" $pct }}%"></i></div>
+        <span class="meter-read">{{ $done }} of {{ $all }} struck through · {{ printf "%.0f" $pct }}%</span>
+      </div>
+    </div>
+
+    {{- with .Content }}<div class="prose" style="padding-block:0 24px">{{ . }}</div>{{ end }}
+
+    <div class="il-grid" style="padding-bottom:60px">
+      {{- range $groups }}
+      <div class="il-group">
+        <span class="legend">{{ .name }}</span>
+        <ul>
+          {{- range .items }}
+          <li{{ if .done }} class="done"{{ end }}>
+            {{- if .proof -}}
+              <a class="link" href="{{ .proof }}"{{ if hasPrefix .proof "http" }} rel="noopener"{{ end }}>{{ .t }}</a>
+            {{- else -}}
+              {{ .t }}
+            {{- end -}}
+            {{- with .when }} <span class="num" style="font-size:11px; color:var(--ink-3)">({{ . }})</span>{{ end -}}
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

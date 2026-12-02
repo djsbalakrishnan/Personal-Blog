@@ -1,5 +1,6 @@
 ---
 title: "Analysing GFS"
+track: "deep-dive"
 date: 2026-01-11T00:00:00+05:30
 draft: false
 description: "Why did Google build a file system with a single point of failure? I break down the GFS architecture, its trade-offs, and how it paved the way for modern Big Data systems like HDFS."

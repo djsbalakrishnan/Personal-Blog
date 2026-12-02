@@ -1,0 +1,100 @@
+# The impossible list. `done: true` strikes the item and counts toward the meter.
+# `proof` is the receipt, a link to the thing that proves it happened.
+groups:
+  - name: Current focus
+    featured: true
+    items:
+      - t: Reach and maintain 78kg (±3kg) bodyweight
+      - t: Complete the 90-day dopamine-reset streak
+      - t: Complete 30 days of journalling
+
+  - name: Life
+    featured: true
+    items:
+      - t: Fund the education of 100 children
+      - t: Help 100 families by employing them in my company
+
+  - name: Fitness
+    items:
+      - t: Cycle 100 km in a day
+        done: true
+        when: December 2019
+        proof: https://www.instagram.com/p/B5xfhfMAkD3/
+      - t: Cycle 100 km in a day with every break under 15 minutes
+      - t: Get a body score of 90 on the Mi scale
+        done: true
+        when: July 2020
+      - t: Hold a body score of 90 for three months straight
+      - t: Complete a 10 km marathon
+      - t: Complete 240 Surya Namaskars in a single month
+      - t: 30 consecutive days of 16:8 fasting with zero processed snacks
+
+  - name: Professional
+    items:
+      - t: Build a personal portfolio
+        done: true
+        when: October 2019
+        proof: https://github.com/djsbalakrishnan/djsbalakrishnan.github.io
+      - t: Publish a first blog post
+        done: true
+        when: June 2020
+        proof: /posts/perfection-is-overrated/
+      - t: Get over 50 upvotes on a post
+      - t: Run a Python workshop
+        done: true
+        when: April 2018
+        proof: https://www.instagram.com/p/Bh4jX_SjctZ/
+      - t: Run a workshop at PyCon
+      - t: Start a YouTube channel about programming
+        done: true
+        when: July 2022
+        proof: https://www.youtube.com/@djsbala
+      - t: Post four YouTube videos in one month
+        done: true
+        when: 2022
+      - t: Reach Staff Engineer at a remote product company
+      - t: Publish 12 deep-dive engineering articles in a year
+      - t: Generate ₹55,000 a month in passive income
+
+  - name: Habits
+    items:
+      - t: Work out in the morning 100 days in a row
+        done: true
+        when: June 2020
+      - t: Work out in the morning 200 days in a row
+      - t: Complete 30 Days to Minimalism
+        done: true
+        when: January 2020
+      - t: Complete Project 16-3, a personal cut of Project 333
+        done: true
+        when: 2020
+      - t: Meditate 30 days running
+        done: true
+        when: July 2022
+      - t: Meditate 60 days running
+      - t: Journal for 30 days running
+      - t: Read 25 pages a day for three months
+
+  - name: Skills
+    items:
+      - t: Learn design and video editing
+        done: true
+        when: 2022
+      - t: Learn to cook five dishes
+        done: true
+        when: 2021
+      - t: Build or repair my own bike
+      - t: Teach a hard system-design topic to 50+ engineers
+
+  - name: Travel
+    items:
+      - t: Visit every state in India
+      - t: Take five holidays in one year
+      - t: Qualify as a professional scuba diver
+      - t: Spend two weeks in Bhutan
+      - t: Spend two weeks in Nepal
+
+  - name: Events
+    items:
+      - t: Attend PyCon
+      - t: Attend Comic Con

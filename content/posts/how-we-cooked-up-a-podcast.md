@@ -1,5 +1,6 @@
 ---
 title: "How We Cooked Up a Podcast in 4 Hours for Less Than the Cost of a Pizza"
+track: "essay"
 date: 2023-07-16T11:29:21+05:30
 draft: false
 description: Ever had a goal to start creating content instead of mindlessly devouring it? Well, that was my aim this year. In my previous blog post, I mentioned my desire for a content creation adventure, but let's be honest—I've never been consistent. So, while I won't make any promises about my newfound podcast, I'm here to share the hilarious story of how my friend and I whipped up our entire brand in less time than it takes to bake a pizza!

@@ -17,14 +17,9 @@ Finally, because music can be a great companion while studying, I'll include Upd
 
 So, that's what you can expect – a mix of practical problem-solving, interesting insights from the engineering world, useful tools, and some musical motivation to keep you going. Sound good?
 
-<div style="padding: 20px; display: flex; justify-content: center;">
-    <iframe 
-        src="https://djsbalakrishnan.substack.com/embed" 
-        width="480" 
-        height="150" 
-        frameborder="0" 
-        scrolling="no"
-        style="display: block; margin: 0 auto;"
-    >
-    </iframe>
-</div>
+---
+
+If it does, [subscribe on Substack](https://djsbalakrishnan.substack.com) and I will see you in your
+inbox.
+
+Cheers!

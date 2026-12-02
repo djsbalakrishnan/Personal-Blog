@@ -1,5 +1,6 @@
 ---
 title: "Journal #01"
+track: "journal"
 date: 2025-05-18T11:54:31+05:30
 draft: false
 description: ""
@@ -58,15 +59,6 @@ Catch you next week!
 
 Cheers!
 
+---
 
-<div style="padding: 20px; display: flex; justify-content: center;">
-    <iframe 
-        src="https://djsbalakrishnan.substack.com/embed" 
-        width="480" 
-        height="150" 
-        frameborder="0" 
-        scrolling="no"
-        style="display: block; margin: 0 auto;"
-    >
-    </iframe>
-</div>
+*Journal goes out every few weeks. [Subscribe on Substack](https://djsbalakrishnan.substack.com) if you want it in your inbox.*

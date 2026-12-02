@@ -1,0 +1,46 @@
+{{ define "main" }}
+{{- $isPost := eq .Section "posts" -}}
+{{- $trackNames := dict "deep-dive" "Deep dive" "journal" "Journal" "essay" "Essay" -}}
+
+<article class="band">
+  <div class="wrap">
+    <header class="page-head">
+      {{- if $isPost }}
+      <span class="legend">{{ index $trackNames (.Params.track | default "essay") }}</span>
+      {{- else }}
+      <span class="legend">{{ .Params.kicker | default .Site.Title }}</span>
+      {{- end }}
+
+      <h1>{{ .Title }}</h1>
+
+      {{- with .Description }}<p class="dek">{{ . }}</p>{{ end }}
+
+      {{- if $isPost }}
+      <div class="page-meta">
+        <span>{{ .Date.Format "2 January 2006" }}</span>
+        <span>{{ .ReadingTime }} min read</span>
+        {{- with .Params.tags }}
+        {{- range . }}
+        <a class="tag" href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>
+        {{- end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </header>
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    {{- if $isPost }}
+    {{- $prev := .PrevInSection }}{{ $next := .NextInSection }}
+    {{- if or $prev $next }}
+    <nav class="page-meta" style="border-top:1px solid var(--rule); border-bottom:0; padding-top:22px; padding-bottom:40px; justify-content:space-between">
+      <span>{{ with $prev }}<a class="link" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</span>
+      <span>{{ with $next }}<a class="link" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</span>
+    </nav>
+    {{- end }}
+    {{- end }}
+  </div>
+</article>
+{{ end }}

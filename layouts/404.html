@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="band">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="legend">Error 404</span>
+      <h1>This page is not here.</h1>
+      <p class="dek">Either the link is wrong, or I moved the page and forgot to leave a forwarding
+      address. Honestly, it is probably the second one.</p>
+      <div class="hero-cta" style="margin-top:26px; padding-bottom:70px">
+        <a class="btn primary" href="{{ "/" | relURL }}">Home <span aria-hidden="true">→</span></a>
+        <a class="btn" href="{{ "/posts/" | relURL }}">All writing</a>
+      </div>
+    </header>
+  </div>
+</section>
+{{ end }}

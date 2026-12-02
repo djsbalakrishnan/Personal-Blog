@@ -1,0 +1,698 @@
+<title>Measured Life Wireframe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout concept: a drafting sheet. Cool technical paper, hairline rules, mono legends,
+   grey-box wireframes with numbered callouts down a left gutter. */
+:root{
+  --paper:#EDF0F3;        /* cool drafting paper, deliberately not warm cream */
+  --sheet:#F7F9FA;        /* raised sheet */
+  --ink:#121820;          /* near-black with a blue bias */
+  --ink-2:#4A5666;        /* secondary */
+  --ink-3:#7C8899;        /* tertiary / legends */
+  --rule:#C3CCD6;         /* hairlines */
+  --box:#DCE3EA;          /* wireframe grey box */
+  --box-2:#CAD4DE;        /* denser box */
+  --accent:#C2381B;       /* vermilion — the single bold note */
+  --blue:#1F4E79;         /* annotation ink */
+  --ok:#2E6F4E;
+  --warn:#8A5A12;
+  --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --font-serif:"IBM Plex Serif",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0D1117; --sheet:#141A22; --ink:#E4EAF1; --ink-2:#A3B0C0; --ink-3:#6E7E90;
+  --rule:#2A3542; --box:#1E2731; --box-2:#28333F; --accent:#F2714E; --blue:#79AEDC;
+  --ok:#5FBF8C; --warn:#D9A441; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0D1117; --sheet:#141A22; --ink:#E4EAF1; --ink-2:#A3B0C0; --ink-3:#6E7E90;
+  --rule:#2A3542; --box:#1E2731; --box-2:#28333F; --accent:#F2714E; --blue:#79AEDC;
+  --ok:#5FBF8C; --warn:#D9A441; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-sans); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:1060px; margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 72px;
+}
+h1,h2,h3{text-wrap:balance; margin:0}
+.mono{font-family:var(--font-mono)}
+.legend{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  padding-top:40px; padding-bottom:28px; border-bottom:2px solid var(--ink);
+}
+.masthead .kicker{display:flex; flex-wrap:wrap; gap:14px; align-items:baseline; justify-content:space-between}
+.masthead h1{
+  font-family:var(--font-sans); font-weight:700; font-size:clamp(28px,5.4vw,46px);
+  line-height:1.08; letter-spacing:-.025em; margin-top:14px;
+}
+.masthead .sub{color:var(--ink-2); max-width:62ch; margin-top:12px; font-size:15px}
+.stamp{
+  display:inline-block; font-family:var(--font-mono); font-size:10.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--accent); border:1px solid var(--accent);
+  padding:4px 9px; border-radius:2px;
+}
+
+/* ---------- generic section ---------- */
+section{padding-block:44px; border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.sechead{display:flex; gap:14px; align-items:baseline; margin-bottom:8px}
+.sechead .num{font-family:var(--font-mono); font-size:12px; color:var(--accent); font-weight:600}
+.sechead h2{font-size:clamp(19px,2.6vw,24px); letter-spacing:-.015em; font-weight:600}
+.lede{color:var(--ink-2); max-width:68ch; margin:10px 0 0}
+
+/* ---------- epigraph ---------- */
+.epigraph{
+  font-family:var(--font-serif); font-size:clamp(17px,2.6vw,22px); line-height:1.45;
+  border-left:3px solid var(--accent); padding:4px 0 4px 20px; margin:26px 0 0; max-width:60ch;
+}
+.epigraph cite{display:block; font-family:var(--font-mono); font-size:11px; font-style:normal;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin-top:12px}
+
+/* ---------- wireframe sheet ---------- */
+.sheet{
+  background:var(--sheet); border:1px solid var(--rule); border-radius:3px;
+  padding:18px; margin-top:22px; overflow-x:auto;
+}
+.frame{min-width:580px; display:flex; flex-direction:column; gap:10px}
+.frame.mobile{min-width:0; max-width:300px; margin:0 auto}
+
+/* a wireframe block */
+.wb{
+  background:var(--box); border:1px dashed var(--ink-3); border-radius:2px;
+  padding:12px 14px; position:relative; min-width:0;
+}
+.wb.solid{background:var(--box-2); border-style:solid; border-color:var(--rule)}
+.wb .tag{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:6px;
+}
+.wb .t{font-weight:600; font-size:13.5px; line-height:1.35}
+.wb .d{font-size:12px; color:var(--ink-2); margin-top:4px; line-height:1.5}
+.row{display:flex; gap:10px; min-width:0}
+.row > *{min-width:0}
+.g2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.g3{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.g4{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+
+/* callout bubble */
+.cal{
+  position:absolute; top:-9px; right:-9px; width:21px; height:21px; border-radius:50%;
+  background:var(--accent); color:#fff; font-family:var(--font-mono); font-size:11px;
+  font-weight:600; display:grid; place-items:center; z-index:2;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cal{color:#17120F}}
+:root[data-theme="dark"] .cal{color:#17120F}
+
+/* fake text lines */
+.lines{display:flex; flex-direction:column; gap:5px; margin-top:8px}
+.ln{height:6px; background:var(--ink-3); opacity:.3; border-radius:3px}
+
+/* nav strip */
+.navstrip{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+.navstrip .links{display:flex; gap:12px; flex-wrap:wrap}
+.pill{
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-2); border:1px solid var(--rule); padding:3px 7px; border-radius:2px;
+  background:var(--sheet);
+}
+
+/* memento mori preview */
+.mm{display:grid; grid-template-columns:repeat(52,1fr); gap:1.5px; margin-top:8px}
+.mm i{aspect-ratio:1; background:var(--ink-3); opacity:.22; border-radius:.5px}
+.mm i.on{background:var(--accent); opacity:.85}
+.mm i.now{background:var(--accent); opacity:1; box-shadow:0 0 0 1.5px var(--accent)}
+
+/* marquee band */
+.marq{
+  background:var(--ink); color:var(--paper); border-radius:2px; padding:7px 12px;
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.18em; text-transform:uppercase;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+/* annotation list */
+.notes{display:flex; flex-direction:column; gap:0; margin-top:26px}
+.note{display:grid; grid-template-columns:30px 1fr; gap:14px; padding:15px 0; border-top:1px solid var(--rule)}
+.note:last-child{border-bottom:1px solid var(--rule)}
+.note .n{
+  font-family:var(--font-mono); font-size:11px; font-weight:600; color:#fff; background:var(--accent);
+  width:22px; height:22px; border-radius:50%; display:grid; place-items:center; margin-top:2px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .note .n{color:#17120F}}
+:root[data-theme="dark"] .note .n{color:#17120F}
+.note h3{font-size:15px; font-weight:600; letter-spacing:-.01em}
+.note p{margin:5px 0 0; font-size:14px; color:var(--ink-2); max-width:70ch}
+.note .why{
+  margin-top:7px; font-size:12.5px; color:var(--blue); border-left:2px solid var(--blue);
+  padding-left:10px; max-width:70ch;
+}
+.note .src{
+  display:block; margin-top:7px; font-family:var(--font-mono); font-size:10.5px;
+  letter-spacing:.07em; color:var(--ink-3);
+}
+
+/* palette */
+.pal{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin-top:20px}
+.sw{border:1px solid var(--rule); border-radius:3px; overflow:hidden; background:var(--sheet)}
+.sw .chip{height:52px}
+.sw .meta{padding:8px 10px}
+.sw .nm{font-size:12.5px; font-weight:600}
+.sw .hx{font-family:var(--font-mono); font-size:10.5px; color:var(--ink-3); letter-spacing:.04em}
+
+/* type specimen */
+.spec{border:1px solid var(--rule); border-radius:3px; padding:18px; margin-top:12px; background:var(--sheet)}
+.spec .label{font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3)}
+.spec .samp{margin-top:8px; line-height:1.2}
+
+/* tables */
+.tablewrap{overflow-x:auto; margin-top:18px; border:1px solid var(--rule); border-radius:3px}
+table{border-collapse:collapse; width:100%; min-width:520px; background:var(--sheet)}
+th,td{text-align:left; padding:10px 13px; border-bottom:1px solid var(--rule); font-size:13.5px; vertical-align:top}
+th{font-family:var(--font-mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3); font-weight:500}
+tr:last-child td{border-bottom:0}
+td.k{font-weight:600; white-space:nowrap}
+.chipx{
+  display:inline-block; font-family:var(--font-mono); font-size:10px; letter-spacing:.08em;
+  text-transform:uppercase; padding:2px 6px; border-radius:2px; border:1px solid currentColor;
+}
+.c-new{color:var(--accent)} .c-keep{color:var(--ok)} .c-cut{color:var(--ink-3)} .c-edit{color:var(--warn)}
+
+/* question block */
+.q{border:1px solid var(--rule); border-left:3px solid var(--blue); border-radius:0 3px 3px 0;
+   padding:14px 16px; background:var(--sheet); margin-top:12px}
+.q h3{font-size:14.5px; font-weight:600}
+.q p{margin:5px 0 0; font-size:13.5px; color:var(--ink-2)}
+.q .opt{margin-top:8px; font-family:var(--font-mono); font-size:11.5px; color:var(--blue)}
+
+/* privacy */
+.priv{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:20px}
+.priv > div{border:1px solid var(--rule); border-radius:3px; padding:15px; background:var(--sheet)}
+.priv h3{font-size:13px; font-family:var(--font-mono); letter-spacing:.1em; text-transform:uppercase; font-weight:500}
+.priv.out h3{color:var(--accent)}
+.priv ul{margin:10px 0 0; padding-left:18px; font-size:13.5px; color:var(--ink-2)}
+.priv li{margin-bottom:5px}
+.priv .yes h3{color:var(--ok)} .priv .no h3{color:var(--accent)}
+
+@media (max-width:620px){
+  .priv{grid-template-columns:1fr}
+  .g3,.g4{grid-template-columns:1fr 1fr}
+  .note{grid-template-columns:24px 1fr; gap:10px}
+}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="kicker">
+    <span class="legend">dhirajbalakrishnan.dev &nbsp;/&nbsp; redesign</span>
+    <span class="stamp">Wireframe · for review</span>
+  </div>
+  <h1>A personal site built like an instrument panel</h1>
+  <p class="sub">Structure, content plan and visual direction for the rebuild. No code written yet — this is the
+  thing to argue with first. Drawn 2 Dec 2026, 01:10 IST, after reading the vault.</p>
+</header>
+
+<!-- ================= THE READ ================= -->
+<section>
+  <div class="sechead"><span class="num">01</span><h2>What the vault says you are</h2></div>
+  <p class="lede">189 notes, PARA, nothing invented and everything dated. Five things repeat often enough to be
+  the site's spine.</p>
+
+  <div class="tablewrap">
+    <table>
+      <tr><th>Thread</th><th>Evidence in the vault</th></tr>
+      <tr><td class="k">You measure first</td><td>SOUL.md opens with it. Pomodoro, Memento Mori, productivity tracking, a notebook→vault bridge, a tally for whether the Yaman trigger actually fires.</td></tr>
+      <tr><td class="k">You teach hard things simply</td><td>Scaler DSA / DE / AI-for-Beginners, 4.83 average. Forge: ~20 non-technical founders, five sessions, ~29,000 words of craft kept because it is the reusable asset. House style: cricket, UPI, local trains, auto-rickshaws.</td></tr>
+      <tr><td class="k">You build small sharp tools</td><td>Codeshare, Pomodoro, Memento Mori, Ninaivu, and now a self-hosted agent on your own hardware.</td></tr>
+      <tr><td class="k">You run real infrastructure</td><td>A refurbished ThinkCentre M700 Tiny, four Docker stacks, six services, Tailscale + UFW, AdGuard as household DNS. Measured, not estimated.</td></tr>
+      <tr><td class="k">You name things in Tamil</td><td>Ninaivu (memory). Yaman (the death deity). Arivagam. Uyirkuri. Nobody else's portfolio has this.</td></tr>
+    </table>
+  </div>
+
+  <blockquote class="epigraph">
+    If it isn't measured, the decision is to measure first.
+    <cite>SOUL.md, line one — proposed as the site's epigraph</cite>
+  </blockquote>
+</section>
+
+<!-- ================= THE CONCEPT ================= -->
+<section>
+  <div class="sechead"><span class="num">02</span><h2>The idea, and why it isn't one of the five references</h2></div>
+  <p class="lede">All five sites you liked are <em>"look at my work"</em> portfolios: hero portrait, client logo grid,
+  stats, contact form. They work for a freelance designer whose problem is proving credibility to strangers.
+  That isn't your problem. You have a salaried job you aren't leaving before April 2027, and teaching that comes
+  to you.</p>
+
+  <p class="lede" style="margin-top:14px">So I took the <em>craft</em> from them — the brutalist marquee band from Moxa,
+  the editorial restraint of the Jordan Lee page, the one-big-idea hero from Not Nahid — and pointed it at the thing
+  that is actually distinctive about you: <strong>you run your own life as an engineered system, and you publish the
+  readings.</strong></p>
+
+  <div class="sheet" style="padding:22px">
+    <span class="legend">The thesis in one line</span>
+    <p style="font-family:var(--font-serif); font-size:clamp(18px,3vw,25px); line-height:1.35; margin:10px 0 0; max-width:34ch">
+      A portfolio is a brochure. This is a <span style="color:var(--accent)">dashboard</span> — of one engineer's work,
+      output and remaining time.</p>
+  </div>
+
+  <p class="lede" style="margin-top:20px">The surprise, concretely: <strong>the hero is your Memento Mori grid.</strong>
+  4,160 dots, one per week of an 80-year life, the lived ones filled in. You already built that tool and buried it on
+  the Tools page. It belongs at the top of the site. It states the thesis before a single word is read, it is
+  unmistakably yours, and no other engineer's homepage looks like it.</p>
+</section>
+
+<!-- ================= DESKTOP WIREFRAME ================= -->
+<section>
+  <div class="sechead"><span class="num">03</span><h2>Desktop wireframe</h2></div>
+  <p class="lede">Grey boxes, real labels. Numbered callouts are explained underneath. Scroll the sheet sideways
+  on a phone.</p>
+
+  <div class="sheet">
+    <div class="frame">
+
+      <!-- nav -->
+      <div class="wb solid navstrip"><span class="cal">1</span>
+        <div><span class="tag">sticky nav · 56px</span><span class="t">DSB — Dhiraj Subramanian B</span></div>
+        <div class="links">
+          <span class="pill">Writing</span><span class="pill">Built</span><span class="pill">Teaching</span>
+          <span class="pill">Now</span><span class="pill">Colophon</span><span class="pill">◐</span>
+        </div>
+      </div>
+
+      <!-- hero -->
+      <div class="row">
+        <div class="wb" style="flex:1.15"><span class="cal">2</span>
+          <span class="tag">hero · left</span>
+          <div class="t" style="font-size:19px; line-height:1.25">I build data systems,<br>teach them, and measure<br>everything else.</div>
+          <div class="d">Software Engineer IV at 6sense · Instructor at Scaler · Delhi, from Chennai</div>
+          <div class="lines" style="margin-top:12px"><div class="ln" style="width:70%"></div><div class="ln" style="width:52%"></div></div>
+          <div style="display:flex; gap:7px; margin-top:12px">
+            <span class="pill" style="border-color:var(--accent); color:var(--accent)">Read the writing →</span>
+            <span class="pill">What I'm doing now</span>
+          </div>
+        </div>
+        <div class="wb" style="flex:1"><span class="cal">3</span>
+          <span class="tag">hero · right — memento mori, live</span>
+          <div class="mm" id="mmGrid" aria-hidden="true"></div>
+          <div class="d mono" style="font-size:10.5px; letter-spacing:.06em; margin-top:7px">
+            WEEK 1,560 OF 4,160 · 37.5% SPENT · <span style="color:var(--accent)">●</span> THIS WEEK</div>
+          <div class="d" style="font-size:11px">Illustrative fill — needs your birth year (see Q1)</div>
+        </div>
+      </div>
+
+      <!-- marquee -->
+      <div class="wb" style="padding:0; border:0"><span class="cal">4</span>
+        <div class="marq">PYSPARK ✦ DISTRIBUTED SYSTEMS ✦ HADOOP ✦ POSTGRES ✦ DJANGO ✦ REACT ✦ DOCKER ✦ TAILSCALE ✦ n8n ✦ SPACED REPETITION ✦ TEACHING ✦ PYSPARK ✦</div>
+      </div>
+
+      <!-- now -->
+      <div class="wb"><span class="cal">5</span>
+        <span class="tag">/now — rewritten monthly, dated</span>
+        <div class="t">Right now — December 2026</div>
+        <div class="g3" style="margin-top:9px">
+          <div class="wb solid" style="padding:9px 11px"><div class="t" style="font-size:12px">Working on</div><div class="d">A large alerts-unification build at 6sense, through to mid-Feb.</div></div>
+          <div class="wb solid" style="padding:9px 11px"><div class="t" style="font-size:12px">Teaching</div><div class="d">New Scaler AI-for-Beginners cohort from 11 Dec. Mon / Wed / Fri.</div></div>
+          <div class="wb solid" style="padding:9px 11px"><div class="t" style="font-size:12px">Building</div><div class="d">A self-hosted agent over my own notes, on my own hardware.</div></div>
+        </div>
+      </div>
+
+      <!-- writing -->
+      <div class="wb"><span class="cal">6</span>
+        <span class="tag">writing — three tracks, editorial index (not cards)</span>
+        <div class="g3" style="margin-top:4px">
+          <div><div class="t" style="font-size:12px; color:var(--accent)">DEEP DIVES</div>
+            <div class="d">Analysing GFS<br>Blockchain as a Data Engineer<br>A private data centre for ₹10k</div></div>
+          <div><div class="t" style="font-size:12px; color:var(--accent)">JOURNAL</div>
+            <div class="d">#06 · #05 · #04<br>#03 · #02 · #01<br><span style="opacity:.6">LeetCode + system design</span></div></div>
+          <div><div class="t" style="font-size:12px; color:var(--accent)">ESSAYS</div>
+            <div class="d">Perfection Is Overrated<br>5 Leadership Lessons<br>Hackathon during Covid</div></div>
+        </div>
+      </div>
+
+      <!-- built -->
+      <div class="wb"><span class="cal">7</span>
+        <span class="tag">built — status chip on every card</span>
+        <div class="g4" style="margin-top:4px">
+          <div class="wb solid" style="padding:9px 10px"><div class="t" style="font-size:12px">Codeshare</div><div class="d" style="color:var(--ok)">● live</div></div>
+          <div class="wb solid" style="padding:9px 10px"><div class="t" style="font-size:12px">Pomodoro</div><div class="d" style="color:var(--ok)">● live</div></div>
+          <div class="wb solid" style="padding:9px 10px"><div class="t" style="font-size:12px">Memento Mori</div><div class="d" style="color:var(--ok)">● live</div></div>
+          <div class="wb solid" style="padding:9px 10px"><div class="t" style="font-size:12px">Second Brain Agent</div><div class="d" style="color:var(--accent)">● building</div></div>
+        </div>
+      </div>
+
+      <!-- rack -->
+      <div class="wb"><span class="cal">8</span>
+        <span class="tag">the rack — svg diagram of the actual homelab</span>
+        <div class="row" style="margin-top:6px">
+          <div class="wb solid" style="flex:1.3; padding:10px">
+            <div class="t" style="font-size:12px">[ SVG: ThinkCentre M700 Tiny ]</div>
+            <div class="d">Tailscale boundary → UFW → four stacks → six services. Proxy Manager · n8n · Postgres · Jupyter · AdGuard · Portainer.</div>
+          </div>
+          <div class="wb solid" style="flex:.7; padding:10px">
+            <div class="t mono" style="font-size:11px">i5-6500T · 4C/4T<br>7.6 GiB RAM<br>80 GB free<br>Ubuntu 24.04.3</div>
+            <div class="d" style="font-size:11px">Measured, not estimated.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- teaching -->
+      <div class="wb"><span class="cal">9</span>
+        <span class="tag">teaching</span>
+        <div class="g4" style="margin-top:4px">
+          <div><div class="t" style="font-size:17px; color:var(--accent)">4.83</div><div class="d" style="font-size:11px">avg Scaler rating</div></div>
+          <div><div class="t" style="font-size:17px; color:var(--accent)">~20</div><div class="d" style="font-size:11px">founders mentored at Forge</div></div>
+          <div><div class="t" style="font-size:17px; color:var(--accent)">3</div><div class="d" style="font-size:11px">subjects: DSA, DE, AI</div></div>
+          <div><div class="t" style="font-size:17px; color:var(--accent)">2018</div><div class="d" style="font-size:11px">first workshop taught</div></div>
+        </div>
+        <div class="d" style="margin-top:9px">Plus a short note on house style: no unexplained jargon; analogies from cricket, UPI, local trains and auto-rickshaws.</div>
+      </div>
+
+      <!-- impossible list -->
+      <div class="wb"><span class="cal">10</span>
+        <span class="tag">the impossible list — with a completion meter</span>
+        <div class="row" style="margin-top:6px; align-items:center">
+          <div style="flex:1; height:8px; background:var(--box-2); border-radius:4px; overflow:hidden">
+            <div style="width:38%; height:100%; background:var(--accent)"></div></div>
+          <span class="mono" style="font-size:11px; color:var(--ink-2)">14 of 37 struck through</span>
+        </div>
+        <div class="d" style="margin-top:8px">Grouped as today: Fitness · Professional · Habits · Skills · Travel. Completed items keep their proof links.</div>
+      </div>
+
+      <!-- colophon -->
+      <div class="wb"><span class="cal">11</span>
+        <span class="tag">colophon + contact</span>
+        <div class="g3" style="margin-top:4px">
+          <div><div class="t" style="font-size:12px">Built with</div><div class="d">Hugo, hand-written theme, GitHub Pages. Source is public.</div></div>
+          <div><div class="t" style="font-size:12px">The Tamil names</div><div class="d"><em>Ninaivu</em> — memory. <em>Yaman</em> — the death deity. <em>Arivagam</em> — a place of knowledge.</div></div>
+          <div><div class="t" style="font-size:12px">Find me</div><div class="d">GitHub · LinkedIn · YouTube · X · email</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOBILE ================= -->
+<section>
+  <div class="sechead"><span class="num">04</span><h2>Mobile — what collapses, what survives</h2></div>
+  <p class="lede">The grid survives at phone width: 52 columns of 4px dots fits inside 360px. It is the one thing I
+  would not drop on mobile, because it is the identity.</p>
+
+  <div class="sheet">
+    <div class="frame mobile">
+      <div class="wb solid" style="padding:8px 10px"><div class="t" style="font-size:11px">DSB &nbsp;&nbsp;&nbsp;&nbsp; ☰ &nbsp; ◐</div></div>
+      <div class="wb"><span class="tag">hero</span>
+        <div class="t" style="font-size:14px">I build data systems, teach them, and measure everything else.</div>
+        <div class="d" style="font-size:11px">SE IV at 6sense · Scaler · Delhi</div>
+        <div class="mm" id="mmGridM" aria-hidden="true" style="margin-top:9px"></div>
+        <div class="d mono" style="font-size:9.5px; margin-top:5px">WEEK 1,560 / 4,160</div>
+      </div>
+      <div class="marq" style="font-size:9px">PYSPARK ✦ DISTRIBUTED SYSTEMS ✦ HADOOP ✦ DOCKER ✦</div>
+      <div class="wb"><span class="tag">now — stacks to 3 rows</span><div class="t" style="font-size:12px">Right now — Dec 2026</div>
+        <div class="lines"><div class="ln" style="width:88%"></div><div class="ln" style="width:72%"></div><div class="ln" style="width:80%"></div></div></div>
+      <div class="wb"><span class="tag">writing — tracks become tabs</span>
+        <div style="display:flex; gap:5px; margin-top:4px"><span class="pill" style="border-color:var(--accent); color:var(--accent)">Deep</span><span class="pill">Journal</span><span class="pill">Essays</span></div>
+        <div class="lines" style="margin-top:9px"><div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div><div class="ln" style="width:85%"></div></div></div>
+      <div class="wb"><span class="tag">built — 1 col</span><div class="lines"><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div></div></div>
+      <div class="wb"><span class="tag">rack — diagram scrolls in its own box</span><div class="d" style="font-size:11px">[ SVG, overflow-x ]</div></div>
+      <div class="wb"><span class="tag">teaching — 2×2 stats</span><div class="g2" style="margin-top:4px"><div class="t" style="font-size:14px; color:var(--accent)">4.83</div><div class="t" style="font-size:14px; color:var(--accent)">~20</div></div></div>
+      <div class="wb"><span class="tag">impossible list</span><div class="lines"><div class="ln" style="width:94%"></div><div class="ln" style="width:66%"></div></div></div>
+      <div class="wb"><span class="tag">colophon</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANNOTATIONS ================= -->
+<section>
+  <div class="sechead"><span class="num">05</span><h2>Callouts</h2></div>
+  <p class="lede">Why each block is there, and where the content comes from.</p>
+
+  <div class="notes">
+    <div class="note"><span class="n">1</span><div>
+      <h3>Nav — five words, no "Home"</h3>
+      <p>Writing · Built · Teaching · Now · Colophon. Current nav has Posts, Impossible-List, Tools, Setup, Tags — five links where two are housekeeping. Tags and Setup move into footers; Tools folds into Built.</p>
+      <span class="src">replaces config.toml [[menu.main]]</span>
+    </div></div>
+
+    <div class="note"><span class="n">2</span><div>
+      <h3>Hero copy — a claim, not a job title</h3>
+      <p>Current subtitle is "Software Engineer", which describes about 4 million people. The proposed line covers all three things you actually do and is true on any day of the year.</p>
+      <div class="why">Open to alternatives. The constraint I set: it has to survive you leaving 6sense in April 2027 without a rewrite.</div>
+    </div></div>
+
+    <div class="note"><span class="n">3</span><div>
+      <h3>The Memento Mori grid — the whole bet</h3>
+      <p>Computed in the browser from your birth date, so it is correct every week with no maintenance. Lived weeks in vermilion, the current week ringed, the rest faint. Caption gives the count and the percentage.</p>
+      <div class="why">This is the risk I took. It is a memento mori on a professional site, which a recruiter may read as morbid. My argument: it is already your tool, it is drawn from Marcus Aurelius rather than from edginess, and it makes the site unmistakable. Say the word and it becomes a quiet section further down instead.</div>
+      <span class="src">from content/tools.md → Memento Mori</span>
+    </div></div>
+
+    <div class="note"><span class="n">4</span><div>
+      <h3>The marquee band</h3>
+      <p>Lifted straight from Moxa, the fifth reference. A black band of mono capitals on the diagonal or flat, scrolling slowly. Holds the stack, so the hero copy doesn't have to.</p>
+      <div class="why">Respects <code>prefers-reduced-motion</code> — static when that is set.</div>
+      <span class="src">stack from USER.md + Homelab Stack.md</span>
+    </div></div>
+
+    <div class="note"><span class="n">5</span><div>
+      <h3>/now — the section that proves the site is alive</h3>
+      <p>Three columns, a visible "last updated" date, rewritten monthly. The nownownow.com convention. A dated Now block is the cheapest possible signal that a site isn't abandoned, and it maps exactly onto how you already think — you set focus per quarter and pick three things per month.</p>
+      <div class="why">It also gives you a standing reason to touch the site monthly, which is the real problem with the current blog: the last post was July.</div>
+      <span class="src">derived from Home.md "December 2026 focus", generalised</span>
+    </div></div>
+
+    <div class="note"><span class="n">6</span><div>
+      <h3>Writing in three tracks</h3>
+      <p>Your 13 posts are genuinely three different things and currently sit in one undifferentiated list. Deep dives (GFS, blockchain, homelab) are what you want to be known for. Journal is the numbered LeetCode newsletter, six issues. Essays are the 2020–2023 experience pieces.</p>
+      <div class="why">An editorial index with year gutters, not a card grid — your posts are long-form and cards make 13 posts look like 13 thin ones.</div>
+    </div></div>
+
+    <div class="note"><span class="n">7</span><div>
+      <h3>Built — with honest status chips</h3>
+      <p>live / building / paused / archived. Codeshare, Pomodoro and Memento Mori are live. The second-brain agent is building. Ninaivu is paused and should say so rather than quietly disappear.</p>
+      <div class="why">Marking something paused reads as more credible than a grid where everything is implied to be thriving.</div>
+      <span class="src">tools.md + Public Work.md + Ninaivu.md</span>
+    </div></div>
+
+    <div class="note"><span class="n">8</span><div>
+      <h3>The rack — a drawn diagram of the actual box</h3>
+      <p>An inline SVG of the ThinkCentre: the Tailscale boundary, UFW, the four Docker stacks and six running services, with the real measured specs beside it.</p>
+      <div class="why">This is the section that makes an engineer stop scrolling. You already wrote the ₹10k data-centre post; this is its permanent visual. It is also the only part of the site that is pure evidence — nothing claimed, everything measured on 27 Nov.</div>
+      <span class="src">Homelab Stack.md, verified 2026-11-28</span>
+    </div></div>
+
+    <div class="note"><span class="n">9</span><div>
+      <h3>Teaching — four numbers and a style note</h3>
+      <p>4.83 average, ~20 founders at Forge, three subjects, teaching since 2018.</p>
+      <div class="why">Forge is named carefully. Your contract has a two-year non-solicit and assigns the materials to LevelUp, so the site says you mentored founders at a residency and shows no material and no participant names. Worth your own read before it ships.</div>
+      <span class="src">Teaching - Scaler.md · cl. 5–7 flagged</span>
+    </div></div>
+
+    <div class="note"><span class="n">10</span><div>
+      <h3>The impossible list, with a meter</h3>
+      <p>Stays, almost as written — it is the most human page you have. One addition: a completion bar at the top, because a list where 14 of 37 are struck through is a far better advertisement than a list of aspirations.</p>
+      <div class="why">Needs a pass for currency. It still says "maintain 78kg" and "Publish 12 deep-dive articles in 2026" with three published. December is the honest month to update it.</div>
+      <span class="src">content/impossible-list.md</span>
+    </div></div>
+
+    <div class="note"><span class="n">11</span><div>
+      <h3>Colophon — including the Tamil glossary</h3>
+      <p>How the site is built, and a three-line note explaining Ninaivu, Yaman and Arivagam.</p>
+      <div class="why">The glossary is the single warmest thing on the page. You name your projects after Tamil words for memory, death and knowledge, and nobody visiting the site currently knows that.</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= VISUAL DIRECTION ================= -->
+<section>
+  <div class="sechead"><span class="num">06</span><h2>Visual direction</h2></div>
+  <p class="lede">Not the dark-mode-neon developer portfolio, and not the warm-cream serif thing every AI-built
+  site reaches for. A <strong>technical printed annual</strong>: cool paper, hairline rules, mono legends, one hot accent,
+  and numbers set in a face that lines up in columns.</p>
+
+  <div class="pal">
+    <div class="sw"><div class="chip" style="background:#E8ECF0"></div><div class="meta"><div class="nm">Paper</div><div class="hx">#E8ECF0</div></div></div>
+    <div class="sw"><div class="chip" style="background:#0F151C"></div><div class="meta"><div class="nm">Ink</div><div class="hx">#0F151C</div></div></div>
+    <div class="sw"><div class="chip" style="background:#C2381B"></div><div class="meta"><div class="nm">Vermilion</div><div class="hx">#C2381B</div></div></div>
+    <div class="sw"><div class="chip" style="background:#1F4E79"></div><div class="meta"><div class="nm">Ink blue</div><div class="hx">#1F4E79</div></div></div>
+    <div class="sw"><div class="chip" style="background:#7C8899"></div><div class="meta"><div class="nm">Legend grey</div><div class="hx">#7C8899</div></div></div>
+  </div>
+  <p class="lede" style="margin-top:14px; font-size:14px">The vermilion is a kumkum red — warm, South Indian, and
+  the only saturated colour on the page. It appears on the lived weeks, section numbers, link underlines and one
+  button. Nowhere else. Dark mode keeps the same structure with a lifted coral so the grid still reads.</p>
+
+  <div class="spec">
+    <div class="label">Display — headings, hero</div>
+    <div class="samp" style="font-family:var(--font-sans); font-weight:700; font-size:clamp(22px,4.4vw,36px); letter-spacing:-.025em">I build data systems, teach them, and measure everything else.</div>
+  </div>
+  <div class="spec">
+    <div class="label">Serif — the epigraph and pull quotes only</div>
+    <div class="samp" style="font-family:var(--font-serif); font-size:clamp(16px,2.6vw,22px)">If it isn't measured, the decision is to measure first.</div>
+  </div>
+  <div class="spec">
+    <div class="label">Mono — every number, label and legend · tabular figures</div>
+    <div class="samp" style="font-family:var(--font-mono); font-size:15px; font-variant-numeric:tabular-nums">WEEK 1,560 / 4,160 &nbsp;·&nbsp; 4.83 &nbsp;·&nbsp; 80 GB FREE &nbsp;·&nbsp; i5-6500T</div>
+  </div>
+  <p class="lede" style="margin-top:14px; font-size:14px">Specimen set in IBM Plex for this document. Final pairing
+  is open — I'd push for a grotesk with real character for display rather than Inter, and keep a mono everywhere a
+  number appears. Worth one round once you've approved the structure.</p>
+</section>
+
+<!-- ================= CONTENT PLAN ================= -->
+<section>
+  <div class="sechead"><span class="num">07</span><h2>Content plan</h2></div>
+  <p class="lede">What the rebuild does to each page that exists today, and what gets written new.</p>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Page</th><th></th><th>What happens</th></tr>
+      <tr><td class="k">13 posts</td><td><span class="chipx c-keep">keep</span></td><td>All kept, re-sorted into Deep dives / Journal / Essays. One draft ("What is the meaning of my life?") stays a draft.</td></tr>
+      <tr><td class="k">Impossible List</td><td><span class="chipx c-edit">refresh</span></td><td>Keep the structure, add a completion meter, update the 2026 items that have gone stale.</td></tr>
+      <tr><td class="k">Tools</td><td><span class="chipx c-edit">merge</span></td><td>Becomes the Built section with status chips. Ninaivu and the agent join it.</td></tr>
+      <tr><td class="k">Setup</td><td><span class="chipx c-edit">rewrite</span></td><td>Hardware list is from 2022 and ends with "I will update this page shortly". Merge it with the homelab so Setup becomes desk + rack in one place.</td></tr>
+      <tr><td class="k">Courses</td><td><span class="chipx c-cut">decide</span></td><td>Has hand-written inline CSS and isn't in the nav. Fold into Teaching, or drop. Your call — Q3.</td></tr>
+      <tr><td class="k">Newsletter</td><td><span class="chipx c-cut">decide</span></td><td>Commented out of the nav already. Journal #06 was July. Revive or retire — Q4.</td></tr>
+      <tr><td class="k">ipl-analytics</td><td><span class="chipx c-edit">absorb</span></td><td>Only item under /projects. Moves into Built.</td></tr>
+      <tr><td class="k">/now</td><td><span class="chipx c-new">new</span></td><td>Monthly, dated. The one page that needs upkeep.</td></tr>
+      <tr><td class="k">The rack</td><td><span class="chipx c-new">new</span></td><td>SVG diagram + measured specs, from Homelab Stack.md.</td></tr>
+      <tr><td class="k">Colophon</td><td><span class="chipx c-new">new</span></td><td>Build details, Tamil glossary, contact.</td></tr>
+      <tr><td class="k">ezhil theme</td><td><span class="chipx c-cut">replace</span></td><td>Replaced by a hand-written theme. Nothing in the vendored theme folder is worth carrying forward.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= PRIVACY ================= -->
+<section>
+  <div class="sechead"><span class="num">08</span><h2>The line I drew through the vault</h2></div>
+  <p class="lede">You pointed me at a vault that holds your salary, your net worth, your health investigations and
+  your father's case. None of that informed anything above except as a reason to keep it out. Stated explicitly so
+  you can check my judgement rather than trust it.</p>
+
+  <div class="priv">
+    <div class="yes">
+      <h3>Used on the site</h3>
+      <ul>
+        <li>Role and employer, which are already public on LinkedIn</li>
+        <li>Teaching subjects, the 4.83 rating, that Forge was ~20 founders</li>
+        <li>Homelab hardware, services and measured specs</li>
+        <li>Project names, statuses and public repo links</li>
+        <li>The Tamil naming and the SOUL.md epigraph</li>
+        <li>Stack, tools, and the teaching style note</li>
+      </ul>
+    </div>
+    <div class="no">
+      <h3>Never leaves the vault</h3>
+      <ul>
+        <li>Every salary, FD, loan, bond, demat, EPF and net-worth figure</li>
+        <li>All health notes, including the TTC and ED material</li>
+        <li>Chandni, your parents, and your father's case</li>
+        <li>The Forge invoice, fee and contract terms</li>
+        <li>Forge participant names and the 1:1 transcripts</li>
+        <li>6sense internals: project names, deadlines, the layoff round, exit timing</li>
+        <li>Homelab IPs, ports, hostnames and anything resembling a credential</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lede" style="margin-top:16px; font-size:14px">One judgement call worth flagging: the <em>/now</em> block
+  says "a large alerts-unification build at 6sense". That is vaguer than the vault but still names an internal
+  workstream. Tell me if you want it blanded down to "a large internal build".</p>
+</section>
+
+<!-- ================= QUESTIONS ================= -->
+<section>
+  <div class="sechead"><span class="num">09</span><h2>Nine things I need from you</h2></div>
+  <p class="lede">Q1 blocks the hero. The rest can be answered while I build.</p>
+
+  <div class="q"><h3>Q1 — Birth year?</h3>
+    <p>USER.md records 3 January but no year, and I won't guess a number that then renders wrong on your homepage forever. The grid needs it.</p>
+    <div class="opt">→ "3 Jan 19XX" · or drop the grid</div></div>
+
+  <div class="q"><h3>Q2 — Is the Memento Mori hero a yes?</h3>
+    <p>The whole design leans on it. If it feels too much for a page recruiters might open, I'll move it to a quiet band lower down and lead with type alone.</p>
+    <div class="opt">→ hero · lower down · cut</div></div>
+
+  <div class="q"><h3>Q3 — Courses page: keep, fold into Teaching, or drop?</h3>
+    <p>It isn't in the nav and carries its own inline CSS.</p>
+    <div class="opt">→ keep · fold · drop</div></div>
+
+  <div class="q"><h3>Q4 — Journal newsletter: alive or retired?</h3>
+    <p>Six issues, last one July. If it's alive, it gets a subscribe block; if not, it becomes an archive and stops looking lapsed.</p>
+    <div class="opt">→ alive · archive</div></div>
+
+  <div class="q"><h3>Q5 — A photo of you, or none?</h3>
+    <p>Four of your five references lead with a portrait. This design deliberately doesn't. Easy to add a small one in the hero or the colophon if you want the face there.</p>
+    <div class="opt">→ none · small in colophon · in hero</div></div>
+
+  <div class="q"><h3>Q6 — Which name?</h3>
+    <p>The site says "Dhiraj Balakrishnan", the vault says "Dhiraj Subramanian B", GitHub says djsbalakrishnan.</p>
+    <div class="opt">→ pick one for headers and bylines</div></div>
+
+  <div class="q"><h3>Q7 — Light, dark, or both?</h3>
+    <p>Current config is pinned to light. I'd build both and follow the system, with a toggle.</p>
+    <div class="opt">→ both + toggle · light only · dark only</div></div>
+
+  <div class="q"><h3>Q8 — How public is the homelab?</h3>
+    <p>The rack diagram shows service names and the topology shape. No IPs, no ports, no hostnames. Tell me if even the service list is more than you want published.</p>
+    <div class="opt">→ as drawn · names only · skip the section</div></div>
+
+  <div class="q"><h3>Q9 — Hugo, or a rewrite?</h3>
+    <p>Recommendation: stay on Hugo. It works, you know it, the deploy to djsbalakrishnan.github.io is wired up, and the whole redesign is a new theme plus some content. A rewrite buys nothing and costs a weekend.</p>
+    <div class="opt">→ stay on Hugo (recommended) · something else</div></div>
+</section>
+
+<!-- ================= NEXT ================= -->
+<section style="border-bottom:0">
+  <div class="sechead"><span class="num">10</span><h2>If you say go</h2></div>
+  <p class="lede">Roughly in this order, and I'd want Q1 and Q2 answered before starting step 2.</p>
+  <div class="tablewrap">
+    <table>
+      <tr><th>#</th><th>Step</th><th>Notes</th></tr>
+      <tr><td class="k">1</td><td>New Hugo theme skeleton</td><td>baseof, single, list, partials. Replaces ezhil, keeps the content tree untouched.</td></tr>
+      <tr><td class="k">2</td><td>Tokens and type</td><td>One CSS file, both themes, the scale from section 06.</td></tr>
+      <tr><td class="k">3</td><td>Homepage</td><td>Hero + grid, marquee, now, writing index, built, rack, teaching, list, colophon.</td></tr>
+      <tr><td class="k">4</td><td>Post and list templates</td><td>Reading time, track labels, code blocks, tags.</td></tr>
+      <tr><td class="k">5</td><td>New content</td><td>/now, colophon, rewritten Setup, refreshed Impossible List.</td></tr>
+      <tr><td class="k">6</td><td>The rack SVG</td><td>Hand-drawn, both themes, scrolls on mobile.</td></tr>
+      <tr><td class="k">7</td><td>Build, check, deploy</td><td>hugo locally, review at both widths, then push public/ to djsbalakrishnan.github.io.</td></tr>
+    </table>
+  </div>
+  <p class="lede" style="margin-top:20px">Nothing in your repo has been touched. The only file I've added is this
+  one, at <span class="mono" style="font-size:13px">Personal-Blog/design/wireframe.html</span>.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  // Illustrative Memento Mori fill: 80 years x 52 weeks, ~30 years lived.
+  // Real build computes `lived` from the birth date instead.
+  var YEARS = 80, WEEKS = 52, lived = 1560;
+  function paint(el, rows){
+    if(!el) return;
+    var frag = document.createDocumentFragment();
+    var total = rows * WEEKS;
+    for(var i = 0; i < total; i++){
+      var d = document.createElement('i');
+      if(i < lived) d.className = 'on';
+      if(i === lived) d.className = 'now';
+      frag.appendChild(d);
+    }
+    el.appendChild(frag);
+  }
+  paint(document.getElementById('mmGrid'), YEARS);
+  paint(document.getElementById('mmGridM'), YEARS);
+})();
+</script>

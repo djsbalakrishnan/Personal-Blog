@@ -1,15 +1,285 @@
-<!DOCTYPE html>
-<html>
-{{ partial "header.html" . }}
-<body>
-	<div class="container wrapper post">
-		{{ partial "head.html" . }}
-		<div class="markdown">
-			<h2>Hi!</h2>
-            <p>I am Dhiraj, a Software Engineer at 6sense. I work with the Sales Intelligence Team, where my primary focuses are Data Engineering and Web Development. In this medium, I will journal my tech experiences and share details regarding the personal projects I am currently working on. I hope they are helpful and worthwhile for you.</p>
-            <h4>Happy Reading!</h4>
-		</div>
-	</div>
-	{{ partial "footer.html" . }}
-</body>
-</html>
+{{ define "main" }}
+
+{{/* ---------- Memento mori maths ---------- */}}
+{{- $birth := time.AsTime (printf "%sT00:00:00+05:30" (.Site.Params.birthdate | default "1996-01-03")) -}}
+{{- $span  := int (.Site.Params.lifespanYears | default 80) -}}
+{{- $cols  := $span -}}
+{{- $rows  := 52 -}}
+{{- $total := mul $cols $rows -}}
+{{- $lived := div (sub now.Unix $birth.Unix) 604800 -}}
+{{- $pct   := printf "%.1f" (mul (div (float $lived) (float $total)) 100.0) -}}
+
+{{/* ======================= HERO ======================= */}}
+<section class="hero band">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <div class="hero-copy">
+        <div class="portrait-row">
+          <img class="portrait" src="{{ "images/dhiraj.webp" | relURL }}" alt="Dhiraj Balakrishnan" width="62" height="62" loading="eager">
+          <div class="who">
+            <div class="nm">{{ .Site.Title }}</div>
+            <div class="rl">{{ .Site.Params.role }}</div>
+          </div>
+        </div>
+
+        <h1>I build data systems, teach them, and <em>measure</em> everything else.</h1>
+
+        <p class="stand">{{ .Site.Params.standfirst }}</p>
+
+        <div class="hero-cta">
+          <a class="btn primary" href="{{ "/posts/" | relURL }}">Read the writing <span aria-hidden="true">→</span></a>
+          <a class="btn" href="{{ "/now/" | relURL }}">What I'm doing now</a>
+        </div>
+      </div>
+
+      <div class="mm-panel">
+        <div class="mm-head">
+          <span class="legend">Memento mori</span>
+          <span class="mm-note">1 dot = 1 week · 1 column = 1 year</span>
+        </div>
+
+        <div class="mm-grid" id="mm" role="img"
+             data-birth="{{ .Site.Params.birthdate | default "1996-01-03" }}"
+             data-cols="{{ $cols }}" data-rows="{{ $rows }}"
+             aria-label="A life of {{ $span }} years drawn as {{ $total }} weekly dots. {{ $lived }} weeks are filled in.">
+          {{- /* Row-major: each row is a week-of-year, each column a year of life. */ -}}
+          {{- range $w := seq 0 (sub $rows 1) -}}
+            {{- range $y := seq 0 (sub $cols 1) -}}
+              {{- $chron := add (mul $y $rows) $w -}}
+              <span{{ if lt $chron $lived }} class="lived"{{ else if eq $chron $lived }} class="now"{{ end }}></span>
+            {{- end -}}
+          {{- end -}}
+        </div>
+
+        <div class="mm-foot">
+          <span class="mm-read">Week <b id="mmWeek">{{ lang.FormatNumber 0 $lived }}</b> of {{ lang.FormatNumber 0 $total }} · <span id="mmPct">{{ $pct }}</span>% spent</span>
+          <span class="mm-note">Updated live</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{{/* ======================= MARQUEE ======================= */}}
+{{- $kit := slice "PySpark" "Distributed Systems" "Hadoop" "Postgres" "Python" "Django" "React" "Docker" "n8n" "Spark" "Data Modelling" "Spaced Repetition" -}}
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {{- range $i := seq 1 2 -}}
+      {{- range $kit -}}<span>{{ . }}</span><span class="dot">✦</span>{{- end -}}
+    {{- end -}}
+  </div>
+</div>
+
+{{/* ======================= NOW ======================= */}}
+{{- with .Site.GetPage "/now" }}
+<section class="sec band" id="now">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">01</span>
+      <h2>Right now</h2>
+      <span class="aside">Updated {{ .Params.updated | time.Format "Jan 2006" }}</span>
+    </div>
+
+    <div class="now-grid">
+      {{- range .Params.items }}
+      <div class="now-cell">
+        <span class="legend">{{ .label }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .body }}</p>
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="more-row"><a class="btn" href="{{ .RelPermalink }}">The full Now page <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+{{- end }}
+
+{{/* ======================= WRITING ======================= */}}
+{{- $posts := where .Site.RegularPages "Section" "posts" -}}
+{{- $tracks := slice
+    (dict "key" "deep-dive" "name" "Deep dives" "blurb" "Papers and architectures, and the trade offs sitting underneath them.")
+    (dict "key" "journal"   "name" "Journal"    "blurb" "A running newsletter with one problem and one idea, every few weeks." "cta" "Subscribe" "ctaURL" "/newsletter/")
+    (dict "key" "essay"     "name" "Essays"     "blurb" "Things I learned the slow way, and mostly about working with people.")
+-}}
+<section class="sec band" id="writing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">02</span>
+      <h2>Writing</h2>
+      <span class="aside">{{ len $posts }} pieces</span>
+    </div>
+
+    <div class="tracks">
+      {{- range $tracks }}
+      {{- $t := . }}
+      {{- $in := first 4 (where $posts "Params.track" $t.key) }}
+      <div class="track">
+        <span class="legend">{{ $t.name }}</span>
+        <p class="blurb">{{ $t.blurb }}{{ with $t.cta }} <a class="link" href="{{ $t.ctaURL | relURL }}">{{ . }} →</a>{{ end }}</p>
+        {{- range $in }}
+        <a class="entry" href="{{ .RelPermalink }}">
+          <span class="yr">{{ .Date.Format "Jan 2006" }}</span>
+          <span class="ti">{{ .Title }}</span>
+        </a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="more-row"><a class="btn" href="{{ "/posts/" | relURL }}">Everything, by date <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+{{/* ======================= BUILT ======================= */}}
+<section class="sec band" id="built">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">03</span>
+      <h2>Built</h2>
+      <span class="aside">Small tools, honest status</span>
+    </div>
+
+    <div class="built-grid">
+      {{- range .Site.Data.built }}
+      {{- if .url }}<a class="card" href="{{ .url }}"{{ if hasPrefix .url "http" }} rel="noopener"{{ end }}>{{ else }}<div class="card">{{ end }}
+        <div class="top">
+          <h3>{{ .name }}</h3>
+          <span class="status {{ .status }}">{{ .statusLabel }}</span>
+        </div>
+        <p>{{ .blurb }}</p>
+        <span class="stack">{{ .stack }}</span>
+      {{- if .url }}</a>{{ else }}</div>{{ end }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+{{/* ======================= THE RACK ======================= */}}
+{{- with .Site.Data.homelab }}
+<section class="sec band" id="rack">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">04</span>
+      <h2>{{ .name }}</h2>
+      <span class="aside">Measured, not estimated</span>
+    </div>
+
+    <p class="lede">{{ .blurb }}</p>
+
+    <div class="rack-grid" style="margin-top:30px">
+      <div class="rack-box">
+        <span class="legend">{{ .box }} · six services</span>
+        <div class="svc-list">
+          {{- range .services }}
+          <div class="svc">
+            <span class="n">{{ .name }}</span>
+            <span class="r">{{ .role }}</span>
+          </div>
+          {{- end }}
+        </div>
+      </div>
+
+      <div>
+        <div class="spec-list">
+          {{- range .specs }}
+          <div class="spec"><span class="k">{{ .k }}</span><span class="v">{{ .v }}</span></div>
+          {{- end }}
+        </div>
+        <p class="blurb" style="margin-top:16px">{{ .note }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{/* ======================= TEACHING ======================= */}}
+<section class="sec band" id="teaching">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">05</span>
+      <h2>Teaching</h2>
+      <span class="aside">Since 2018</span>
+    </div>
+
+    <div class="rack-grid">
+      <div>
+        <p class="lede">Explaining something is how I find out whether I actually understand it. I have
+        been running workshops and classes since 2018, mostly on data structures and algorithms and on data
+        engineering, which are the two subjects where the gap between knowing the definition and knowing the
+        trade off is widest.</p>
+        <p class="lede" style="margin-top:14px">My one rule is that nothing gets explained using jargon the
+        room has not been given yet. Consistent hashing lands far better as a ration shop queue than as a ring
+        diagram, and partitioning makes immediate sense the moment you think about local trains. A good analogy
+        is not a simplification; it is just the shortest path to the thing becoming obvious.</p>
+      </div>
+
+      <div class="pullquote">
+        If it isn't measured, the decision is to measure first.
+        <cite>The line I run everything by</cite>
+      </div>
+    </div>
+
+    <div class="teach-grid">
+      <div class="teach-cell">
+        <span class="legend">What</span>
+        <h3>Data structures &amp; algorithms</h3>
+        <p>Patterns rather than problems. Why you reach for a particular solution, and not just how it works once somebody has shown it to you.</p>
+      </div>
+      <div class="teach-cell">
+        <span class="legend">What</span>
+        <h3>Data engineering</h3>
+        <p>Pipelines, distributed storage and the failure modes that only turn up at scale.</p>
+      </div>
+      <div class="teach-cell">
+        <span class="legend">And</span>
+        <h3>Tools for the classroom</h3>
+        <p>Codeshare exists because pasting code into a chat window ruins it. Most of what I build starts
+        out as a teaching problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ======================= IMPOSSIBLE LIST ======================= */}}
+{{- $groups := .Site.Data.impossible.groups -}}
+{{- $all := 0 -}}{{- $done := 0 -}}
+{{- range $groups }}{{ range .items }}{{ $all = add $all 1 }}{{ if .done }}{{ $done = add $done 1 }}{{ end }}{{ end }}{{ end -}}
+{{- $ipct := div (mul (float $done) 100.0) (float $all) -}}
+<section class="sec band" id="list">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="idx">06</span>
+      <h2>The impossible list</h2>
+      <span class="aside">Not a bucket list</span>
+    </div>
+
+    <p class="lede">An ever evolving list of things that build on each other, where every line you strike
+    through unlocks a harder version of itself. I borrowed the idea from Thomas Frank and have kept mine
+    since 2020.</p>
+
+    <div class="meter-row" style="margin-top:26px">
+      <div class="meter"><i style="width:{{ printf "%.0f" $ipct }}%"></i></div>
+      <span class="meter-read">{{ $done }} of {{ $all }} struck through</span>
+    </div>
+
+    <div class="il-grid">
+      {{- range where $groups "featured" true }}
+      <div class="il-group">
+        <span class="legend">{{ .name }}</span>
+        <ul>
+          {{- range .items }}
+          <li{{ if .done }} class="done"{{ end }}>{{ .t }}</li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="more-row"><a class="btn" href="{{ "/impossible-list/" | relURL }}">The whole list <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+
+{{ end }}

@@ -1,5 +1,7 @@
 ---
 title: "Journal #04"
+track: "journal"
+description: "Cycle detection in a linked list, and why the two-pointer trick is really an argument about space."
 date: 2026-05-03T00:49:02+05:30
 draft: false
 tags: [Journal, NewsLetter]
@@ -40,16 +42,6 @@ More updates soon. If you're a student preparing for tech interviews and want ea
 
 Cheers!
 
+---
 
-<div style="padding: 20px; display: flex; justify-content: center;">
-    <iframe 
-        src="https://djsbalakrishnan.substack.com/embed" 
-        width="480" 
-        height="150" 
-        frameborder="0" 
-        scrolling="no"
-        style="display: block; margin: 0 auto;"
-    >
-    </iframe>
-</div>
-
+*Journal goes out every few weeks. [Subscribe on Substack](https://djsbalakrishnan.substack.com) if you want it in your inbox.*

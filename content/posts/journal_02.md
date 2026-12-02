@@ -1,5 +1,6 @@
 ---
 title: "Journal #02"
+track: "journal"
 date: 2025-06-01T12:15:21+05:30
 draft: false
 description: ""
@@ -53,16 +54,6 @@ I have been listening to [Megamo Aval from Meyaadha Maan](https://music.youtube.
 
 Cheers!
 
+---
 
-<div style="padding: 20px; display: flex; justify-content: center;">
-    <iframe 
-        src="https://djsbalakrishnan.substack.com/embed" 
-        width="480" 
-        height="150" 
-        frameborder="0" 
-        scrolling="no"
-        style="display: block; margin: 0 auto;"
-    >
-    </iframe>
-</div>
-
+*Journal goes out every few weeks. [Subscribe on Substack](https://djsbalakrishnan.substack.com) if you want it in your inbox.*
