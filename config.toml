@@ -1,13 +1,13 @@
 baseURL = "https://dhirajbalakrishnan.dev/"
 languageCode = "en-us"
-title = "Dhiraj Balakrishnan"
+title = "Dhiraj Subramanian"
 
 # No vendored theme. layouts/ and assets/ in this repo are the theme.
 
 canonifyURLs = false
 relativeURLs = false
 
-copyright = "© 2026 Dhiraj Balakrishnan"
+copyright = "© 2026 Dhiraj Subramanian"
 
 enableRobotsTXT = true
 enableEmoji = true

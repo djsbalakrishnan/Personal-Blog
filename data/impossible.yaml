@@ -4,7 +4,8 @@ groups:
   - name: Current focus
     featured: true
     items:
-      - t: Reach and maintain 78kg (±3kg) bodyweight
+      - t: Get down to 79 kg by April 2027
+      - t: Hold the yoga and resistance-band routine six days a week
       - t: Complete the 90-day dopamine-reset streak
       - t: Complete 30 days of journalling
 
@@ -27,6 +28,8 @@ groups:
       - t: Hold a body score of 90 for three months straight
       - t: Complete a 10 km marathon
       - t: Complete 240 Surya Namaskars in a single month
+      - t: Walk 8,000 steps a day for a full month
+      - t: Jog or walk uphill for 40 minutes, four times a week, for three months
       - t: 30 consecutive days of 16:8 fasting with zero processed snacks
 
   - name: Professional
@@ -52,7 +55,7 @@ groups:
       - t: Post four YouTube videos in one month
         done: true
         when: 2022
-      - t: Reach Staff Engineer at a remote product company
+      - t: Reach Staff Engineer
       - t: Publish 12 deep-dive engineering articles in a year
       - t: Generate ₹55,000 a month in passive income
 
@@ -88,9 +91,13 @@ groups:
 
   - name: Travel
     items:
+      - t: Visit Sri Lanka
+        done: true
+        when: September 2026
       - t: Visit every state in India
       - t: Take five holidays in one year
       - t: Qualify as a professional scuba diver
+      - t: Spend two weeks in Japan
       - t: Spend two weeks in Bhutan
       - t: Spend two weeks in Nepal
 
