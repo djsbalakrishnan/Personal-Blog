@@ -9,7 +9,7 @@ tags: [Leadership, Experiences]
 
 > It is not the genius at the top giving directions that makes people great. It is great people that make the guy at the top look like a genius.
 
-![The Team](images/LeadershipExperience.jpg)
+![The Team](/images/LeadershipExperience.jpg)
 
 Before I start, I want to let you know that I am no expert in Leadership. I got an opportunity to lead a committee at Dell and I loved that experience. I am documenting the impact that it had on my life and the lessons that I have learnt from it. I hope you can pick up a thing or two from this journal. Let’s dive in!
 

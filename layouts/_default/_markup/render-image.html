@@ -1,0 +1,14 @@
+{{- /*
+  Safety net for image paths.
+
+  Older posts were written against `canonifyURLs = true`, which quietly turned
+  a bare `images/foo.jpg` into an absolute URL. That setting is off now, so a
+  bare path would resolve against the post's own URL and 404. Every image on
+  this site lives under /images/, so normalise anything that is neither
+  absolute nor external, and the old habit stops breaking pages.
+*/ -}}
+{{- $src := .Destination -}}
+{{- if not (or (hasPrefix $src "/") (hasPrefix $src "http") (hasPrefix $src "data:")) -}}
+  {{- $src = printf "/%s" (strings.TrimPrefix "./" $src) -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">

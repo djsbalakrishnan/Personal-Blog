@@ -6,7 +6,7 @@ description: "We’ve all been engulfed by the uncertainty that is COVID-19. It 
 tags: [Analytics]
 ---
 
-![Dharamshala](images/IPL.jpg)
+![Dharamshala](/images/IPL.jpg)
 
 ### Overview
 
