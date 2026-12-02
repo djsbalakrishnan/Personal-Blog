@@ -24,12 +24,12 @@ This open ledger allows for analysis that isn't possible in traditional finance:
 
 Historical Querying: Analyzing the origins of assets from the very first block to determine initial value and gas fees.
 
-Whale Tracking: Building graph-based models to trace the flow of funds across thousands of wallets and identifying patterns in money movement.
+Whale Tracking: Building graph-based models to trace the flow of funds across thousands of wallets and identify patterns in money movement.
 
 ### Mastering Distributed Systems
 Working with blockchain forces a deep dive into distributed data fundamentals. It’s a practical way to apply data warehousing concepts to decentralized networks. I’m using this to refine my skills in high-velocity ingestion and complex query optimization—skills that are directly transferable to any enterprise Data Engineering role.
 
 
-For any engineer looking to sharpen their distributed systems and ETL skills, the blockchain isn't just a financial ledger; it’s the most transparent, high-stakes data sandbox in existence. It’s where the "Whale Hunt" begins, and for a Data Engineer. 
+For any engineer looking to sharpen their distributed systems and ETL skills, the blockchain isn't just a financial ledger; it’s the most transparent, high-stakes data sandbox in existence. It’s where the "Whale Hunt" begins, especially for a Data Engineer. 
 
 Cheers!

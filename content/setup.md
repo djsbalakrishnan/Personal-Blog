@@ -15,7 +15,7 @@ working when I am not sitting at it.
 
 ![The ThinkCentre, running silently in the corner](/images/HeroShot.jpg)
 
-This is a **Lenovo ThinkCentre M700 Tiny**, bought refurbished. It is an ex office desktop that costs
+This is a **Lenovo ThinkCentre M700 Tiny**, bought refurbished. It is an ex-office desktop that costs
 less than a decent mechanical keyboard, draws almost no power and makes no noise at all. I wanted a
 playground for automation and data engineering without the meter running on a cloud bill, and I
 wanted to learn the parts of infrastructure that you only ever meet when you own the machine
@@ -45,9 +45,9 @@ Everything below was measured on the box, not estimated.
 
 Nothing here is published to the open internet. Incoming traffic is denied by default, and the
 machine is only reachable across a private mesh network, which conveniently also solves the problem
-of a home connection sitting behind carrier grade NAT. If you want the full build story, including
+of a home connection sitting behind carrier-grade NAT. If you want the full build story, including
 the commands, it is all in
-[Building a private data centre for ₹10k](/posts/building_a_private_data_center_for_10k/).
+[Building a private data center for ₹10k](/posts/building_a_private_data_center_for_10k/).
 
 ## The desk
 
@@ -55,18 +55,18 @@ the commands, it is all in
 
 It is not glamorous, but it is functional, and honestly that is the only test it has to pass.
 
-- **Laptop**: a 14 inch MacBook Pro (M1 Pro). This is the personal machine, and work lives on a
+- **Laptop**: a 14-inch MacBook Pro (M1 Pro). This is the personal machine, and work lives on a
   separate one.
-- **Monitor**: a BenQ GW2780, 27 inch, picked up in a sale.
-- **Keyboard**: a Logitech K380. Three device switching is the entire reason I bought it. Personal
+- **Monitor**: a BenQ GW2780, 27-inch, picked up in a sale.
+- **Keyboard**: a Logitech K380. Three-device switching is the entire reason I bought it. Personal
   laptop, work laptop, tablet, one key each.
 - **Mouse**: a Logitech M337, which gets the job done.
 - **Chair**: a Featherlite Astro ergonomic, and easily the best purchase on this list. I sit in front
   of a computer for ten hours a day, and a plastic chair was simply not survivable.
-- **Desk**: a wide second hand table off Facebook Marketplace.
-- **Tablet**: an 11 inch iPad Pro, used almost entirely for handwritten notes.
+- **Desk**: a wide second-hand table off Facebook Marketplace.
+- **Tablet**: an 11-inch iPad Pro, used almost entirely for handwritten notes.
 - **Audio**: AirPods Pro 2 for calls, and KZ ZSN Pro wired when I actually want to hear something.
 - **Speaker**: an Echo Plus I won at a hackathon, now serving faithfully as a kitchen timer.
-- **Notebook**: paper. My daily to dos and hourly tracking live on paper, and only the weekly roll up
+- **Notebook**: paper. My daily to-dos and hourly tracking live on paper, and only the weekly roll-up
   makes it into anything digital. I have tried all the alternatives, and this is the one that
   survives.

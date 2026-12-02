@@ -15,7 +15,7 @@ Ever had a goal to start creating content instead of mindlessly devouring it? We
 
 ### The "With Bites" Domain:
 We racked our brains for a name that perfectly captured our podcast's essence. And what did we come up with? "With Bites"! It might sound odd, but hey, my friend and I have always bonded over food, so why not sprinkle in some culinary flair? 
-Little did we know, even our credit card found the name so delicious that it temporarily blocked itself during the domain purchase. The cost? Just a measly Rs. 200 bucks!
+Little did we know, even our credit card found the name so delicious that it temporarily blocked itself during the domain purchase. The cost? Just a measly Rs. 200!
 
 ### Cooking Up a Custom Email:
 To give our podcast a professional touch, we set up a custom email address using Zoho. And guess what? They served up a piping hot deal with five free professional email accounts. Talk about having the whole party covered!
@@ -28,7 +28,7 @@ Why bother with editing? We're proudly lazy, my friend and I. We're diving headf
 Every podcast needs a side dish, right? So, we whipped up our very own [blog](https://withbites.fun/). We put our chef's hats on and created a GitHub account, finding solace in the sweet, free hosting goodness provided by Cloudflare. Voila! Our blog was ready to tantalize the taste buds of the internet without burning a hole in our wallets.
 
 ### Serving Our Podcast to the Masses:
-What's a meal without sharing it with others? We joined RedCircle, a podcast-hosting platform that allowed us to spread our podcasts far and wide. We served up our episodes on various podcasting platforms and the best part? It didn't cost us a single penny!
+What's a meal without sharing it with others? We joined RedCircle, a podcast-hosting platform that allowed us to spread our podcasts far and wide. We served up our episodes on various podcasting platforms, and the best part? It didn't cost us a single penny!
 
 
 ### Future Plans:

@@ -32,7 +32,7 @@ me, and it survives the trip in one piece.
 
 **A timer that does exactly one thing.**
 
-Twenty five minutes of work, five minutes off, repeat. Here is the thing about most Pomodoro apps,
+Twenty-five minutes of work, five minutes off, repeat. Here is the thing about most Pomodoro apps,
 though. They grow task lists, statistics and streaks until the app itself becomes the distraction it
 was supposed to prevent. This one has a countdown and a hard stop, and that is all.
 
@@ -64,8 +64,8 @@ runs at the top of this site's home page.
 
 **An agent that reads my own notes, on my own hardware.**
 
-My notes live in a plain text vault that, until recently, existed only on one laptop. This project
-moves them onto the machine in the corner of the flat and puts an open source agent in front of them,
+My notes live in a plain-text vault that, until recently, existed only on one laptop. This project
+moves them onto the machine in the corner of the flat and puts an open-source agent in front of them,
 reachable from a chat client, running on its own API keys with a hard prepaid ceiling.
 
 Reading was the easy half. Writing is where it gets interesting, because an agent that can edit years
@@ -91,7 +91,7 @@ status: nothing is live beyond a waitlist.
 
 ### [IPL Analytics](/projects/ipl-analytics/) <span class="status archived">archived</span>
 
-**Ball by ball IPL data pushed through a Spark pipeline.**
+**Ball-by-ball IPL data pushed through a Spark pipeline.**
 
 I built this mostly to find out where a pipeline breaks when the data is a good deal messier than the
 tutorial promised. It broke in several places, which was rather the point.

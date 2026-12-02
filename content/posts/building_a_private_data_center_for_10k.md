@@ -25,15 +25,15 @@ My initial instinct was the **Raspberry Pi 5**, the darling of the homelab commu
 
 ### The Winner: Lenovo ThinkCentre M700 Tiny
 
-I settled on a refurbished Lenovo M700 Tiny. It offers a true [Intel Core i5 (SkyLake)](https://www.cpubenchmark.net/cpu.php?cpu=Intel+Core+i5-6500+%40+3.20GHz&id=2599) processor. This ensures I can pull any standard Docker image from the hub and it just works; no "ARM tax" on performance or compatibility.
+I settled on a refurbished Lenovo M700 Tiny. It offers a true [Intel Core i5 (Skylake)](https://www.cpubenchmark.net/cpu.php?cpu=Intel+Core+i5-6500+%40+3.20GHz&id=2599) processor. This ensures I can pull any standard Docker image from the hub and it just works; no "ARM tax" on performance or compatibility.
 
 ![The M700 Tiny next to my phone to show scale](/images/ScaleComparisonShot.jpg)
 
 #### The Negotiation Strategy
 
-I didn't just buy it online. I visited a local vendor, **Recyclekart**, in Delhi. They listed it for **₹13,500**. I walked in and asked for "Grade B" hardware explicitly stating I didn't care about cosmetic scratches as long as the silicon was intact. That conversation dropped the price to **₹10,000**.
+I didn't just buy it online. I visited a local vendor, **Recyclekart**, in Delhi. They listed it for **₹13,500**. I walked in and asked for "Grade B" hardware, explicitly stating I didn't care about cosmetic scratches as long as the silicon was intact. That conversation dropped the price to **₹10,000**.
 
-Now, many might still consider ₹10k steep for 6th Gen hardware. But we have to be realistic, hardware prices have skyrocketed globally, partly thanks to the AI data center boom sucking up inventory.
+Now, many might still consider ₹10k steep for 6th Gen hardware. But we have to be realistic: hardware prices have skyrocketed globally, partly thanks to the AI data center boom sucking up inventory.
 
 Could I have saved another ₹1,500 by trekking all the way to Nehru Place? Maybe. But it is December in Delhi. To quote [Zakir Khan](https://www.youtube.com/watch?v=jU83SwFeXCQ&t=79s):
 
@@ -61,7 +61,7 @@ sudo tailscale up
  ```
 
 **2. The Firewall (UFW)**
-We configured `ufw` to drop all traffic by default, only allowing the encrypted Tailscale interface.
+I configured `ufw` to drop all traffic by default, only allowing the encrypted Tailscale interface.
 
  ``` bash
 # Deny everything incoming, allow only SSH and Tailscale interface

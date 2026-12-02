@@ -15,7 +15,7 @@ items:
     body: "I have blocked three evenings for learning, and right now that is going into AI agents and the official WhatsApp Cloud API."
   - label: "Building"
     title: "A second brain that answers back"
-    body: "A self hosted agent reading my own notes on my own hardware. It is live on the box, and write access is still gated."
+    body: "A self-hosted agent reading my own notes on my own hardware. It is live on the box, and write access is still gated."
 ---
 
 This is a [now page](https://nownownow.com/about), which means it tells you what has my attention at
@@ -29,7 +29,7 @@ blocked off for learning, and a Saturday morning that goes into writing down wha
 versus what I had planned. Whatever is left over is the interesting part, and it is always smaller
 than I would like it to be.
 
-I run my life out of a plain text vault, sorted into projects, areas, resources and archive. The thing
+I run my life out of a plain-text vault, sorted into projects, areas, resources and archive. The thing
 I keep relearning is that the system is not the point. My failure mode is over planning, where I end
 up with so many priorities that nothing gets prioritised and nothing actually ships. The only
 countermeasure that has worked is picking three things a month and letting everything else sit in
@@ -43,7 +43,7 @@ have to become one, without anyone downstream noticing the seam.
 **Health, measured properly.** This is the unglamorous one. Sleep comes first, because it sits
 upstream of everything else and it is the easiest thing to get wrong.
 
-**The agent on the ThinkCentre.** Honestly, this is the fun one. An open source agent running against
+**The agent on the ThinkCentre.** Honestly, this is the fun one. An open-source agent running against
 my own notes, on hardware I own, with its own API keys and a hard spending ceiling. Reading works
 fine. Writing is the interesting problem, because an agent that can edit years of notes needs an undo
 that is mechanical rather than hopeful, so everything goes through version control and nothing is

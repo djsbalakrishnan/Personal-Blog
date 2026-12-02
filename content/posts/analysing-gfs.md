@@ -16,15 +16,15 @@ I spent the weekend breaking down the paper and annotating the critical architec
 ### 1. Download the Annotated Paper
 Here is the original paper with my highlights.
 
-<a href="pdf/GFS_Research_Paper.pdf" target="_blank"><strong>Download Annotated GFS Paper (PDF)</strong></a>
+<a href="/pdf/GFS_Research_Paper.pdf" target="_blank"><strong>Download Annotated GFS Paper (PDF)</strong></a>
 
 ---
 
 ### 2. Session Notes (Update: Jan 18)
-**The live deep-dive is now complete.** We spent 90 minutes today breaking down the "Kohli Highlights" analogy, the GFS Write Flow, and the evolution to Colossus. 
+**The live deep dive is now complete.** We spent 90 minutes today breaking down the "Kohli Highlights" analogy, the GFS Write Flow, and the evolution to Colossus. 
 
 If you missed the session (or want to review the diagrams), I have compiled the full lecture notes and slides below. These cover the specific consistency guarantees and the "Choreographed Dance" of the primary/secondary replicas.
 
-<a href="pdf/GFS_Notes.pdf" target="_blank"><strong>Download Session Notes & Slides (PDF)</strong></a>
+<a href="/pdf/GFS_Notes.pdf" target="_blank"><strong>Download Session Notes & Slides (PDF)</strong></a>
 
 *See you in the trenches.*

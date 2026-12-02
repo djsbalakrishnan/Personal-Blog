@@ -31,13 +31,13 @@ Lately, I've been doing a fair bit of traveling, attending weddings, catching up
 
 Having said that, being the only Software Engineer in the family pretty much makes you the dedicated technical support. My main task for this trip? Reorganizing my mother’s laptop.
 
-Picture this: over 2,000 documents - everything from question papers and reference books to attendance sheets and rank reports, scattered across multiple directories like OneDrive, Downloads, Documents, and Desktop. Yeah, a real digital jungle.
+Picture this: over 2,000 documents, everything from question papers and reference books to attendance sheets and rank reports, scattered across multiple directories like OneDrive, Downloads, Documents, and Desktop. Yeah, a real digital jungle.
 
 Manually sitting down to sort all those files? No way. That would have eaten up hours of my time. My best bet was to first figure out how my mom ideally wanted her directory structured, and then identify keywords to categorize the mess.
 
-After understanding her requirements, I sat down and created the desired empty directory structure. Then, I copied all the source files and folders into a single location. Deduplicated them based on their file names, and wrote a Python script that would walk through the source location, read each file's content, and then, based on keywords, move them to their desired destination.
+After understanding her requirements, I sat down and created the desired empty directory structure. Then, I copied all the source files and folders into a single location, deduplicated them based on their file names, and wrote a Python script that would walk through the source location, read each file's content, and then, based on keywords, move them to their desired destination.
 
-Even after running this script, we still had about 150 files that either didn't contain any keywords or whose content the script couldn't read. Since I had zero intention of maintaining this script, I did not enhance it. Rather, I asked my mom to open each of those remaining files and rename them with a prefix that would allow me to move them easily to its destination. This made my life a lot easier, and we successfully tackled what had been a major pain point for her.
+Even after running this script, we still had about 150 files that either didn't contain any keywords or whose content the script couldn't read. Since I had zero intention of maintaining this script, I did not enhance it. Rather, I asked my mom to open each of those remaining files and rename them with a prefix that would allow me to move them easily to their destination. This made my life a lot easier, and we successfully tackled what had been a major pain point for her.
 
 ### 🛠️ Essential Resources for Software Engineers
 As software engineers, we spend most of our time staring at either our code editor or the terminal. Personally, I use VS Code as my primary editor, and here are a few extensions I highly recommend to level up your workflow:

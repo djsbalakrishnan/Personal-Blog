@@ -29,8 +29,8 @@ button. That is it. A page with one loud colour is far easier to read than a pag
 
 ### The grid at the top
 
-Four thousand one hundred and sixty dots. One dot for every week of an eighty year life, laid out as
-eighty columns of fifty two. The filled ones are already spent. It is computed in your browser from a
+Four thousand one hundred and sixty dots. One dot for every week of an eighty-year life, laid out as
+eighty columns of fifty-two. The filled ones are already spent. It is computed in your browser from a
 date, so it stays correct every time the page loads and I never have to touch it again.
 
 I built the [standalone version](/memento-mori/) after reading Marcus Aurelius. It is not meant to be

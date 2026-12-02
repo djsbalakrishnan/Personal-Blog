@@ -31,7 +31,7 @@ It is a beautiful, highly efficient solution used frequently in network packet r
 ### 🌍 Projects & Articles I’m Excited About
 I’m currently writing this from Chennai, spending the Republic Day long weekend with my mother. 
 
-As software engineers, we talk a lot about "Garbage Collection" and "Technical Debt" in our codebases, but we rarely apply it to our physical lives. This weekend, my main project isn't on a screen. It’s helping my mom do a massive physical refactoring of the house; auditing the kitchen, organizing the top shelves, and purging old books to donate to the local library. Clearing physical clutter has a direct correlation to clearing mental bandwidth. 
+As software engineers, we talk a lot about "Garbage Collection" and "Technical Debt" in our codebases, but we rarely apply them to our physical lives. This weekend, my main project isn't on a screen. It’s helping my mom do a massive physical refactoring of the house: auditing the kitchen, organizing the top shelves, and purging old books to donate to the local library. Clearing physical clutter has a direct correlation to clearing mental bandwidth. 
 
 On the professional front, I’m heavily utilizing what I call the "Double-Dip Strategy" (a variant of the Feynman Technique). Lately, I've been helping a few friends and peers prep for their interviews by breaking down fundamental computer science concepts for them. Instead of just brushing up on the basics to help them out, I am using this as a forcing function to master the absolute hardest, edge-case variations of those topics for my own Staff-level upskilling.
 
@@ -39,7 +39,7 @@ If you want to master a complex topic like Distributed Transactions or Consisten
 
 
 ### 🛠️ Essential Resources for Software Engineers
-- [Memento Mori Dashboard](https://www.dhirajbalakrishnan.dev/memento-mori/) - I just built this live life-calendar. It visualizes the exact weeks of your life passing by. It is the ultimate productivity hack, when you see your life's weeks ticking away on your screen, you stop wasting time on useless meetings and start building.
+- [Memento Mori Dashboard](https://www.dhirajbalakrishnan.dev/memento-mori/) - I just built this live life-calendar. It visualizes the exact weeks of your life passing by. It is the ultimate productivity hack: when you see your life's weeks ticking away on your screen, you stop wasting time on useless meetings and start building.
 
 
 ### 🎧 Music to Fuel Your Work

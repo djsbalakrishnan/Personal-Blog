@@ -5,7 +5,7 @@ draft: false
 layout: "impossible"
 type: "page"
 disqus: false
-description: "An ever evolving list of experiences that build on each other. I have kept it since 2020, and it is deliberately not a bucket list."
+description: "An ever-evolving list of experiences that build on each other. I have kept it since 2020, and it is deliberately not a bucket list."
 ---
 
 A bucket list is a list of things you would quite like to happen to you. An impossible list is a

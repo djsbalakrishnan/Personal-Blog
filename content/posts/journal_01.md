@@ -18,7 +18,7 @@ Now, there are a couple of ways to solve this.
 
 One of the first things you might think of is to sort the array. If we put all the same numbers next to each other, then we can just iterate through the sorted array and see if any adjacent values are the same. While it is easy to visualize, the thing to keep in mind here is the time it takes to sort. Most of those built-in sort functions take O(nlogn) time under the hood, and that might not be the most efficient way.
 
-Then there's another trick we can use with a HashSet. They have this property where they don't allow duplicates. So, if we add all the numbers from our array into a HashSet, it will just ignore the duplicate values. So, if the original array had any duplicates, the number of elements in our HashSet will end up being smaller than the length of the initial array. The Time Complexity for this solution will be O(n) which is better than the previous approach.
+Then there's another trick we can use with a HashSet. It has this property where it doesn't allow duplicates. So, if we add all the numbers from our array into a HashSet, it will just ignore the duplicate values. So, if the original array had any duplicates, the number of elements in our HashSet will end up being smaller than the length of the initial array. The Time Complexity for this solution will be O(n), which is better than the previous approach.
 
 ### 🌍 Projects & Articles I’m Excited About
 I'm currently tinkering with my News Summariser project. Basically, it grabs the top 15 to 20 articles from places like Hacker News and TLDR, filters them based on simple keywords and upvotes, and then shoots them to my Telegram bot.
