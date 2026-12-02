@@ -25,6 +25,24 @@
         {{- end }}
         {{- end }}
       </div>
+      {{- else }}
+      {{- /* A page that declares `updated` says so at the top, and says how long
+             ago once it is past 60 days. A page claiming to be current has to
+             show its own evidence.
+
+             Only an explicit `updated:` counts. Hugo back-fills `.Lastmod` and
+             `.Params.lastmod` from the page date, so using those would print a
+             confident "Updated <creation date>" on pages edited long after. */ -}}
+      {{- with .Params.updated }}
+      {{- $u := . | time.AsTime }}
+      {{- $days := div (sub now.Unix $u.Unix) 86400 }}
+      <div class="page-meta">
+        <span>Updated {{ $u.Format "2 January 2006" }}</span>
+        {{- if gt $days 60 }}
+        <span class="stale">{{ $days }} days ago</span>
+        {{- end }}
+      </div>
+      {{- end }}
       {{- end }}
     </header>
 

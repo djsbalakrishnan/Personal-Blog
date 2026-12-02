@@ -513,6 +513,11 @@ a.card:hover{background:var(--surface)}
   color:var(--ink-2); letter-spacing:.08em;
 }
 .page-meta .tag:hover{border-color:var(--accent); color:var(--accent)}
+/* Shown only once a dated page is past 60 days, so staleness is visible. */
+.page-meta .stale{
+  color:var(--pending); border:1px solid currentColor;
+  padding:3px 8px; border-radius:2px; letter-spacing:.08em;
+}
 
 .prose{
   max-width:68ch; padding-block:clamp(30px,4vw,44px) clamp(40px,6vw,76px);

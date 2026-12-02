@@ -1,7 +1,7 @@
 ---
 title: "Setup"
 date: 2022-08-14T10:42:16+05:30
-lastmod: 2026-12-02T00:00:00+05:30
+updated: 2026-12-02
 draft: false
 type: "page"
 disqus: false
