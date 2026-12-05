@@ -96,8 +96,13 @@ groups:
         when: September 2026
       - t: Visit every state in India
       - t: Take five holidays in one year
+        done: true
+        when: 2026
       - t: Qualify as a professional scuba diver
-      - t: Spend two weeks in Japan
+      - t: Spend two weeks in Japan (wish for, November 2027)
+      - t: Visit London
+      - t: Visit the Seychelles
+      - t: Visit Georgia
       - t: Spend two weeks in Bhutan
       - t: Spend two weeks in Nepal
 
