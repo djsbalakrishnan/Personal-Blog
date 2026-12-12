@@ -1,7 +1,7 @@
 ---
 title: "Now"
-date: 2026-12-02T00:00:00+05:30
-updated: 2026-12-02
+date: 2026-12-12T00:00:00+05:30
+updated: 2026-12-12
 draft: false
 type: "page"
 disqus: false
@@ -27,7 +27,11 @@ old, the page is stale, and you should safely assume that I got distracted.
 Most of my week is spoken for before it starts. There is the day job through the week, three evenings
 blocked off for learning, and a Saturday morning that goes into writing down what actually happened
 versus what I had planned. Whatever is left over is the interesting part, and it is always smaller
-than I would like it to be.
+than I would like it to be. This month a little of it has gone into a daily YouTube Short, which is
+less a plan than an experiment: I want to see whether I can stay consistent at making things for the
+heck of it, with no growth target attached. The channel is [@djsbala](https://www.youtube.com/@djsbala),
+mostly tech and AI. I also finally spent an evening checking how my investments have done against the
+index, which is the kind of one-off audit I had been putting off for years.
 
 I run my life out of a plain-text vault, sorted into projects, areas, resources and archive. The thing
 I keep relearning is that the system is not the point. My failure mode is over planning, where I end
@@ -51,6 +55,6 @@ allowed to be destructive.
 
 ### What I am deliberately not doing
 
-Interview prep, the spaced repetition project and the video work are all parked. Not abandoned,
+Interview prep and the spaced repetition project are parked, and so is any serious video production beyond the daily Shorts. Not abandoned,
 parked, with a date to look at them again. Writing them down as parked is the only thing that stops
 them quietly eating my Sunday mornings.
