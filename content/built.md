@@ -76,16 +76,18 @@ off with your API keys.
 
 ---
 
-### [Ninaivu](https://ninaivu.in) <span class="status paused">paused</span>
+### Ninaivu <span class="status building">building</span>
 
-**Spaced repetition for technical interviews.** *Ninaivu* is Tamil for memory.
+**A tiny weekly AI site for a small group of beginners.** *Ninaivu* is Tamil for memory.
 
-Anki and the rest of them schedule reviews brilliantly, and then ship completely empty. You still
-have to author every single card and work out the order yourself. My bet was that for interview prep
-the schedule is the commodity, and the **curated sequence** is the actual product.
+It started as spaced repetition for technical interviews, on the bet that the schedule is the
+commodity and the **curated sequence** is the actual product. I parked that, and then the name came
+back for something smaller. Every week there are five AI news stories, each tied to a concept, plus a
+Revise screen that shows what is learned, what is still to learn and what is due now.
 
-The design is done and the landing page is up, but the build is parked rather than cancelled. Honest
-status: nothing is live beyond a waitlist.
+Version one went live on 13 December, as a plain static site with no login. A mind map is the next
+piece, and login and a class view come after that. Upkeep is capped at two to three hours a week, so
+it stays a side project.
 
 ---
 

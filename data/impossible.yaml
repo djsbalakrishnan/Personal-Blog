@@ -5,9 +5,9 @@ groups:
     featured: true
     items:
       - t: Get down to 79 kg by April 2027
-      - t: Hold the yoga and resistance-band routine six days a week
-      - t: Complete the 90-day dopamine-reset streak
-      - t: Complete 30 days of journalling
+      - t: Train strength three times and run four times a week through 2027
+      - t: Do 8 pull-ups in a row
+      - t: Publish one real write-up a week for a full quarter
 
   - name: Life
     featured: true
@@ -27,6 +27,8 @@ groups:
         when: July 2020
       - t: Hold a body score of 90 for three months straight
       - t: Complete a 10 km marathon
+      - t: Run 5 km in under 30 minutes
+      - t: Hold a plank for 60 seconds
       - t: Complete 240 Surya Namaskars in a single month
       - t: Walk 8,000 steps a day for a full month
       - t: Jog or walk uphill for 40 minutes, four times a week, for three months

@@ -1,7 +1,7 @@
 ---
 title: "Now"
-date: 2026-12-12T00:00:00+05:30
-updated: 2026-12-12
+date: 2026-12-19T00:00:00+05:30
+updated: 2026-12-19
 draft: false
 type: "page"
 disqus: false
@@ -14,8 +14,8 @@ items:
     title: "Three evenings a week"
     body: "I have blocked three evenings for learning, and right now that is going into AI agents and the official WhatsApp Cloud API."
   - label: "Building"
-    title: "A second brain that answers back"
-    body: "A self-hosted agent reading my own notes on my own hardware. It is live on the box, and write access is still gated."
+    title: "A second brain, and a tiny weekly site"
+    body: "A self-hosted agent reading my own notes on my own hardware, with write access still gated. Alongside it, Ninaivu is back as a small weekly AI site, and version one went live on 13 December."
 ---
 
 This is a [now page](https://nownownow.com/about), which means it tells you what has my attention at
@@ -32,6 +32,10 @@ less a plan than an experiment: I want to see whether I can stay consistent at m
 heck of it, with no growth target attached. The channel is [@djsbala](https://www.youtube.com/@djsbala),
 mostly tech and AI. I also finally spent an evening checking how my investments have done against the
 index, which is the kind of one-off audit I had been putting off for years.
+
+This week I also wrote down the goals for 2027, and there are only three of them, each with a daily
+floor so that a bad day still counts. Because I do not trust myself to open a spreadsheet, I used
+Claude to build two phone widgets that show the day's plan and how far along the year is.
 
 I run my life out of a plain-text vault, sorted into projects, areas, resources and archive. The thing
 I keep relearning is that the system is not the point. My failure mode is over planning, where I end
@@ -55,6 +59,6 @@ allowed to be destructive.
 
 ### What I am deliberately not doing
 
-Interview prep and the spaced repetition project are parked, and so is any serious video production beyond the daily Shorts. Not abandoned,
+Interview prep is parked, and so is any serious video production beyond the daily Shorts. Not abandoned,
 parked, with a date to look at them again. Writing them down as parked is the only thing that stops
 them quietly eating my Sunday mornings.

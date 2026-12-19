@@ -37,13 +37,13 @@
   stack: Docker · OpenRouter
 
 - name: Ninaivu
-  status: paused
-  statusLabel: paused
+  status: building
+  statusLabel: building
   blurb: >-
-    Spaced repetition for interview prep. The schedule is the commodity, so the
-    curated sequence is the actual product. Design done, build parked.
-  stack: Concept
-  url: https://ninaivu.in
+    Back from the dead as a tiny weekly site for a small group of beginners:
+    five AI stories a week, each linked to a concept, with a Revise screen to
+    bring them back. Version one is live, a mind map is next.
+  stack: Static site · Vercel
 
 - name: IPL Analytics
   status: archived

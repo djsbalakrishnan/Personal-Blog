@@ -42,8 +42,8 @@ will not remember a month later.
 I name things in Tamil. This is not branding, it is simply the language the right word tends to
 arrive in.
 
-**Ninaivu** (நினைவு) means *memory*. It is a spaced repetition project, which is really a tool for
-not forgetting.
+**Ninaivu** (நினைவு) means *memory*. It started as a spaced repetition project and is now a small weekly site for
+beginners, which is really a tool for not forgetting.
 
 **Arivagam** (அறிவகம்) means *a place of knowledge*. That is the machine sitting in the corner of the
 flat.
