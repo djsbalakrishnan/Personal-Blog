@@ -54,13 +54,14 @@ remainder stops being an abstraction.
 
 I came to this through the Stoics and *Meditations*. It is not about fear. It is a reality check I
 open when I am about to spend a Saturday on something I will not remember in a month. The same grid
-runs at the top of this site's home page.
+runs at the top of this site's home page. You can also enter your date of birth on it and count your
+own years.
 
 → [dhirajbalakrishnan.dev/memento-mori](/memento-mori/)
 
 ---
 
-### Second Brain Agent <span class="status building">building</span>
+### Second Brain Agent <span class="status paused">paused</span>
 
 **An agent that reads my own notes, on my own hardware.**
 
@@ -74,6 +75,8 @@ control and nothing is allowed to be destructive. The toolset is deliberately mi
 agent can read files *and* browse the web, then a poisoned page becomes a perfectly good way to walk
 off with your API keys.
 
+It is on hold for now until I have the time to pick it up.
+
 ---
 
 ### Ninaivu <span class="status building">building</span>
@@ -85,8 +88,8 @@ commodity and the **curated sequence** is the actual product. I parked that, and
 back for something smaller. Every week there are five AI news stories, each tied to a concept, plus a
 Revise screen that shows what is learned, what is still to learn and what is due now.
 
-Version one went live on 13 December, as a plain static site with no login. A mind map is the next
-piece, and login and a class view come after that. Upkeep is capped at two to three hours a week, so
+Version one went live on 13 December as a plain static site with no login. A mind map of the
+concepts followed. Login and a class view come later. Upkeep is capped at two to three hours a week, so
 it stays a side project.
 
 ---

@@ -29,11 +29,11 @@
   url: /memento-mori/
 
 - name: Second Brain Agent
-  status: building
-  statusLabel: building
+  status: paused
+  statusLabel: paused
   blurb: >-
     A self hosted agent reading my own notes on my own hardware, with its own
-    keys. Write access is gated behind version control.
+    keys. Write access is gated behind version control. On hold for now.
   stack: Docker · OpenRouter
 
 - name: Ninaivu
@@ -42,7 +42,7 @@
   blurb: >-
     Back from the dead as a tiny weekly site for a small group of beginners:
     five AI stories a week, each linked to a concept, with a Revise screen to
-    bring them back. Version one is live, a mind map is next.
+    bring them back. The site and its mind map are live.
   stack: Static site · Vercel
 
 - name: IPL Analytics

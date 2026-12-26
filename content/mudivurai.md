@@ -48,10 +48,6 @@ beginners, which is really a tool for not forgetting.
 **Arivagam** (அறிவகம்) means *a place of knowledge*. That is the machine sitting in the corner of the
 flat.
 
-**Yaman** (யமன்) is *the deity of death*. It is a private protocol for getting started on the things I
-am avoiding. It fires at a fixed time, gets me through the first few minutes, and then has no further
-opinions on how the rest of it goes.
-
 **Mudivurai** (முடிவுரை) is *a closing note*, and that is this page.
 
 ### The writing

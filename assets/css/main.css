@@ -523,6 +523,9 @@ a.card:hover{background:var(--surface)}
   max-width:68ch; padding-block:clamp(30px,4vw,44px) clamp(40px,6vw,76px);
   font-size:17.5px; line-height:1.72; color:var(--ink);
 }
+/* A slightly wider column on big screens. Phones are narrower than the cap,
+   so the text already runs the full width there. */
+@media (min-width:1200px){.prose{max-width:80ch}}
 .prose > * + *{margin-top:1.15em}
 .prose h2{font-size:clamp(21px,3vw,28px); margin-top:2.1em; letter-spacing:-.022em}
 .prose h3{font-size:clamp(18px,2.4vw,21px); margin-top:1.9em; letter-spacing:-.015em}
